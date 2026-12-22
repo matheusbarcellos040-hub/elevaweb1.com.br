@@ -1,0 +1,742 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eleva Web — Criação de sites profissionais para o seu negócio</title>
+<meta name="description" content="A Eleva Web cria sites profissionais que valorizam seu negócio, apresentam seus serviços com clareza e facilitam o contato de novos clientes pelo WhatsApp. Veja demonstrações de sites.">
+<meta name="theme-color" content="#06080f">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Eleva Web">
+<meta property="og:title" content="Eleva Web — Criação de sites profissionais">
+<meta property="og:description" content="Sites profissionais que valorizam seu negócio e facilitam o contato pelo WhatsApp. Veja demonstrações de sites profissionais.">
+<!-- TROCAR por URL absoluta (https://SEUDOMINIO/img/og.jpg) quando o domínio for confirmado -->
+<meta property="og:image" content="img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/favicon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+  --ink:#06080f; --navy:#0b1324; --navy-2:#111d36; --line:rgba(255,255,255,0.09);
+  --blue:#2e7cf6; --blue-bright:#6fd8ff; --paper:#f3f6fc; --soft:#b7c1d9; --dim:#8591ad;
+  --display:'Space Grotesk',system-ui,sans-serif; --sans:'Inter',system-ui,sans-serif;
+  --container:1160px; --pad:clamp(1.25rem,5vw,3rem); --sec:clamp(4rem,9vw,7rem);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;background:var(--ink);scroll-padding-top:72px;}
+html,body{overscroll-behavior-y:none;}
+body{margin:0;min-height:100vh;background:var(--ink);color:var(--paper);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+img{max-width:100%;height:auto;display:block;}
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;margin:0;padding:0;}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:600;letter-spacing:-0.015em;line-height:1.12;color:#fff;}
+p{margin:0;}
+:focus-visible{outline:2px solid var(--blue-bright);outline-offset:3px;border-radius:6px;}
+.wrap{max-width:var(--container);margin:0 auto;padding:0 var(--pad);}
+section{padding:var(--sec) 0;position:relative;}
+.label{display:inline-flex;align-items:center;gap:.6rem;font-size:.82rem;font-weight:500;color:var(--blue-bright);margin-bottom:1rem;}
+.label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue-bright);}
+.h2{font-size:clamp(1.8rem,4vw,2.8rem);max-width:20em;}
+.lead{margin-top:1.1rem;color:var(--soft);font-size:1.06rem;max-width:40em;}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+
+/* reveal: content is visible by default; only hidden when JS is running */
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease;}
+.js .reveal.in{opacity:1;transform:none;}
+
+/* ---------- NAV ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:100;padding:1rem var(--pad);display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:1px solid transparent;transition:background .3s ease,border-color .3s ease;}
+.nav.scrolled,.nav.open{background:rgba(6,8,15,.97);border-bottom-color:var(--line);}
+.brand{min-height:44px;display:flex;align-items:center;gap:.65rem;font-family:var(--display);font-weight:600;color:#fff;}
+.brand img{width:34px;height:34px;border-radius:9px;}
+.nav-links{display:flex;gap:2rem;}
+.nav-links a{font-size:.92rem;color:var(--soft);transition:color .2s;}
+.nav-links a:hover{color:#fff;}
+.nav-right{display:flex;align-items:center;gap:.6rem;}
+.menu-btn{display:none;width:42px;height:42px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:none;color:#fff;align-items:center;justify-content:center;cursor:pointer;}
+.menu-btn svg{width:20px;height:20px;}
+.menu-btn .x{display:none;}
+.nav.open .menu-btn .bars{display:none;}
+.nav.open .menu-btn .x{display:block;}
+.mobile-menu{display:none;}
+
+/* ---------- BUTTONS ---------- */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:.95rem 1.6rem;border-radius:100px;font-weight:600;font-size:.97rem;border:1px solid transparent;cursor:pointer;font-family:var(--sans);transition:transform .2s ease,background .2s ease,border-color .2s ease;}
+.btn svg{width:1.15em;height:1.15em;flex:none;}
+.btn-wa{background:linear-gradient(135deg,var(--blue),var(--blue-bright));color:#04121f;}
+.btn-wa:hover{transform:translateY(-2px);}
+.btn-wa:active{transform:translateY(0) scale(.98);}
+.btn-ghost{background:rgba(255,255,255,.04);color:#fff;border-color:rgba(255,255,255,.2);}
+.btn-ghost:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.35);transform:translateY(-2px);}
+.btn-ghost:active{transform:scale(.98);}
+.btn-sm{padding:.6rem 1.15rem;font-size:.86rem;}
+.btn-wa::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(115deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:sweep 9s ease-in-out 2.5s infinite;pointer-events:none;}
+@keyframes sweep{0%,86%{left:-60%;}100%{left:140%;}}
+.cta-note{margin-top:.9rem;font-size:.82rem;color:var(--dim);}
+
+/* ---------- HERO ---------- */
+.hero{padding-top:clamp(6.5rem,13vw,9rem);padding-bottom:clamp(3rem,7vw,5rem);overflow:hidden;background:radial-gradient(60% 55% at 85% 10%,rgba(46,124,246,.26),transparent 65%),radial-gradient(40% 40% at 5% 95%,rgba(111,216,255,.07),transparent 70%),var(--ink);}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:clamp(2rem,5vw,4rem);align-items:center;}
+.hero h1{font-size:clamp(2.1rem,5.2vw,3.7rem);line-height:1.07;}
+.hero h1 em{font-style:normal;color:var(--blue-bright);}
+.hero-copy{max-width:760px;}
+.hero .sub{margin-top:1.3rem;font-size:clamp(1.02rem,1.9vw,1.18rem);color:var(--soft);max-width:34em;}
+.cta-row{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:2rem;}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem;}
+.chips li{font-size:.82rem;color:var(--paper);padding:.35rem .8rem;border:1px solid rgba(111,216,255,.3);border-radius:100px;background:rgba(46,124,246,.08);}
+.trust-line{margin-top:1rem;display:flex;align-items:center;gap:.6rem;font-size:.86rem;color:var(--dim);}
+.trust-line i{width:7px;height:7px;border-radius:50%;background:#34d27b;flex:none;}
+@keyframes rise{from{opacity:0;transform:translateY(16px);}}
+.hero-copy > *{animation:rise .6s cubic-bezier(.2,.8,.3,1) backwards;}
+.hero-copy > :nth-child(1){animation-delay:.02s;}
+.hero-copy > :nth-child(2){animation-delay:.1s;}
+.hero-copy > :nth-child(3){animation-delay:.2s;}
+.hero-copy > :nth-child(4){animation-delay:.3s;}
+.hero-copy > :nth-child(5){animation-delay:.4s;}
+
+/* device composition */
+.devices{position:relative;width:100%;max-width:560px;margin-left:auto;padding-bottom:12%;animation:rise .7s cubic-bezier(.2,.8,.3,1) .15s backwards;}
+.float{animation:bob 7s ease-in-out infinite;}
+.float.b{animation-duration:8s;animation-delay:-3s;}
+@keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
+.desk{border-radius:14px;background:#0f1a31;border:1px solid rgba(255,255,255,.14);overflow:hidden;position:relative;}
+.desk-bar{height:26px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#0a1224;border-bottom:1px solid var(--line);}
+.desk-bar i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2);}
+.desk img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:top;}
+.desk::after{content:"";position:absolute;top:0;left:-40%;width:30%;height:100%;background:linear-gradient(100deg,transparent,rgba(111,216,255,.18),transparent);transform:skewX(-18deg);animation:edge 10s ease-in-out 3s infinite;pointer-events:none;}
+@keyframes edge{0%,80%{left:-40%;}100%{left:130%;}}
+.phone{position:absolute;right:-2%;bottom:0;width:34%;border-radius:22px;border:3px solid #1b2a4a;background:#000;overflow:hidden;}
+.phone img{width:100%;aspect-ratio:1/2;object-fit:cover;object-position:top;}
+
+/* ---------- PORTFOLIO ---------- */
+.portfolio{background:var(--navy);}
+.pf-grid{margin-top:2.6rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+.pf-card{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--navy-2);border:1px solid var(--line);transition:transform .25s ease,border-color .25s ease;}
+.pf-card:hover,.pf-card:focus-visible,.pf-card:active{transform:translateY(-5px);border-color:rgba(111,216,255,.45);}
+.pf-img{overflow:hidden;aspect-ratio:3/2;position:relative;}
+.pf-phone{position:absolute;right:10px;bottom:-14px;width:23%;border-radius:12px;border:2px solid #1b2a4a;overflow:hidden;background:#000;transition:transform .4s ease;}
+.pf-phone img{width:100%;height:auto;aspect-ratio:1/2;object-fit:cover;object-position:top;}
+.pf-card:hover .pf-phone,.pf-card:active .pf-phone{transform:translateY(-8px);}
+.pf-card:hover .pf-img>img,.pf-card:active .pf-img>img{transform:scale(1.04);}
+.pf-img>img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s ease;}
+.pf-next{border-style:dashed;border-color:rgba(111,216,255,.4);background:linear-gradient(160deg,rgba(46,124,246,.14),rgba(255,255,255,.02));justify-content:center;align-items:flex-start;padding:2rem 1.6rem;gap:.8rem;}
+.pf-next h3{font-size:1.4rem;}
+.pf-next p{color:var(--soft);font-size:.95rem;}
+.pf-next .btn{margin-top:.6rem;}
+.pf-body{padding:1.15rem 1.3rem 1.35rem;display:flex;flex-direction:column;gap:.25rem;flex:1;}
+.pf-body h3{font-size:1.08rem;}
+.pf-body p{font-size:.88rem;color:var(--dim);}
+.pf-go{margin-top:.8rem;font-size:.88rem;font-weight:600;color:var(--blue-bright);display:inline-flex;align-items:center;gap:.4rem;}
+.pf-go svg{width:1em;height:1em;transition:transform .2s;}
+.pf-card:hover .pf-go svg{transform:translate(2px,-2px);}
+.after-pf{margin-top:3rem;text-align:center;}
+.after-pf p.t{font-family:var(--display);font-size:clamp(1.25rem,2.6vw,1.7rem);color:#fff;margin-bottom:1.4rem;}
+
+/* ---------- PROCESS ---------- */
+
+.steps{margin-top:3rem;display:grid;grid-template-columns:repeat(5,1fr);gap:1.2rem;position:relative;}
+.steps::before{content:"";position:absolute;top:21px;left:5%;right:15%;height:2px;background:var(--line);}
+.steps::after{content:"";position:absolute;top:21px;left:5%;right:15%;height:2px;background:linear-gradient(90deg,var(--blue),var(--blue-bright));transform:scaleX(0);transform-origin:left;transition:transform 1.4s ease .2s;}
+.steps.in::after{transform:scaleX(1);}
+html:not(.js) .steps::after{transform:scaleX(1);}
+.step{position:relative;}
+.step .n{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;background:var(--ink);border:2px solid var(--blue);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;color:var(--blue-bright);}
+.step h3{margin-top:1.1rem;font-size:1.15rem;}
+.step p{max-width:15em;}
+.step p{margin-top:.5rem;color:var(--soft);font-size:.95rem;}
+.js .steps .step{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease;}
+.js .steps.in .step{opacity:1;transform:none;}
+.js .steps.in .step:nth-child(1){transition-delay:.1s;}
+.js .steps.in .step:nth-child(2){transition-delay:.55s;}
+.js .steps.in .step:nth-child(3){transition-delay:1s;}
+.js .steps.in .step:nth-child(4){transition-delay:1.45s;}
+.js .steps.in .step:nth-child(5){transition-delay:1.9s;}
+
+
+/* ---------- CENA: SITE NASCENDO (scroll) ---------- */
+.scene{padding:var(--sec) 0;background:var(--ink);}
+.scene-stick{position:relative;overflow:hidden;display:flex;align-items:center;padding:clamp(2rem,5vw,3.5rem) 0;
+  background:radial-gradient(50% 50% at 80% 40%,rgba(46,124,246,.14),transparent 70%),
+  linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/44px 44px,
+  linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/44px 44px,var(--ink);}
+.scene-in{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(1.5rem,4vw,4rem);align-items:center;}
+.scene-h{font-size:clamp(1.7rem,3.6vw,2.6rem);max-width:12em;}
+.scene-h em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0;color:var(--blue-bright);}
+.clock{margin-top:clamp(.6rem,2vh,1.4rem);display:flex;align-items:baseline;gap:.5rem;font-family:var(--display);font-weight:700;color:#fff;font-size:clamp(3.2rem,9vw,6.4rem);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.03em;}
+.clock small{font-size:1rem;font-weight:500;color:var(--dim);letter-spacing:0;}
+.sbar{margin-top:clamp(.7rem,2vh,1.2rem);height:3px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;}
+.sbar i{display:block;height:100%;width:100%;transform:scaleX(var(--p,1));transform-origin:left;background:linear-gradient(90deg,var(--blue),var(--blue-bright));transition:background .4s ease;}
+.scene[data-stage="5"] .sbar i{background:#34d27b;}
+.now{margin-top:clamp(.8rem,2vh,1.4rem);display:flex;flex-direction:column;gap:.15rem;}
+.now span{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);}
+.now b{font-family:var(--display);font-weight:500;font-size:1.15rem;color:#fff;min-height:1.6em;}
+.now b.swap{animation:swap .45s cubic-bezier(.2,.8,.3,1);}
+@keyframes swap{from{opacity:0;transform:translateY(8px);}}
+
+.mock{border-radius:16px;background:#0c1426;border:1px solid rgba(255,255,255,.14);overflow:hidden;box-shadow:0 30px 80px -30px rgba(46,124,246,.35);}
+.m-bar{height:34px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#0a1224;border-bottom:1px solid var(--line);}
+.m-bar>i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.22);flex:none;}
+.m-url{flex:1;min-width:0;margin-left:8px;height:22px;border-radius:7px;background:rgba(255,255,255,.06);display:flex;align-items:center;gap:6px;padding:0 10px;font-size:.72rem;color:var(--dim);overflow:hidden;white-space:nowrap;}
+.m-url svg{width:11px;height:11px;flex:none;color:#34d27b;opacity:var(--lv,1);transition:opacity .3s;}
+.m-live{flex:none;font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .55rem;border-radius:100px;background:#34d27b;color:#04210f;transform:scale(var(--lv,1));opacity:var(--lv,1);transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .3s;}
+.m-screen{position:relative;aspect-ratio:3/2;overflow:hidden;background:#0a1020;}
+
+/* wireframe */
+.wf{position:absolute;inset:0;}
+.wf b{position:absolute;display:block;border-radius:6px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);left:var(--x);top:var(--y);width:var(--w);height:var(--h);opacity:clamp(0,calc((var(--wf,1) - var(--s,0))*6),1);transform:translateY(calc((1 - clamp(0,calc((var(--wf,1) - var(--s,0))*6),1))*8px));}
+.wf b.tx{border:0;background:rgba(255,255,255,.07);overflow:hidden;border-radius:3px;}
+.wf b.tx::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#cfd8ee,#9fb2d9);transform:scaleX(clamp(0,calc((var(--cp,1) - var(--d,0))*3.2),1));transform-origin:left;}
+.wf b.btn-b{background:rgba(46,124,246,.18);border-color:rgba(111,216,255,.35);}
+.wf b.btn-b::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,var(--blue),var(--blue-bright));opacity:clamp(0,calc((var(--ds,1) - .1)*4),1);}
+.wf .cur{position:absolute;left:6%;top:24%;width:2px;height:6%;background:var(--blue-bright);animation:blink 1s steps(2) infinite;opacity:calc(1 - var(--wf,1)*1.4);}
+@keyframes blink{50%{opacity:0;}}
+
+/* screenshot revealed by the scan line */
+.shot{position:absolute;inset:0;clip-path:inset(0 0 calc((1 - var(--ds,1))*100%) 0);}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;}
+.scan{position:absolute;left:0;right:0;top:calc(var(--sc,1)*100%);height:2px;margin-top:-1px;background:linear-gradient(90deg,transparent,var(--blue-bright),transparent);box-shadow:0 0 22px 4px rgba(111,216,255,.55);opacity:var(--so,0);pointer-events:none;}
+.scan::before{content:"";position:absolute;left:0;right:0;bottom:2px;height:46px;background:linear-gradient(to top,rgba(46,124,246,.28),transparent);}
+.tag{position:absolute;right:10px;bottom:10px;font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .7rem;border-radius:100px;background:var(--blue);color:#fff;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;}
+.scene[data-stage="2"] .tag-copy,.scene[data-stage="3"] .tag-design,.scene[data-stage="4"] .tag-rev{opacity:1;transform:none;}
+.tag-rev{background:#f3f6fc;color:#06080f;}
+
+.m-phone{position:absolute;right:4%;bottom:-6%;width:21%;border-radius:14px;border:3px solid #1b2a4a;background:#000;overflow:hidden;opacity:var(--ph,1);transform:translateY(calc((1 - var(--ph,1))*40%));box-shadow:0 14px 40px rgba(0,0,0,.5);}
+.m-phone img{width:100%;aspect-ratio:1/2;object-fit:cover;object-position:top;}
+.m-check{position:absolute;left:4%;bottom:5%;width:44%;padding:.7rem .85rem;border-radius:12px;background:rgba(6,8,15,.92);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px);opacity:var(--lv,1);transform:translateY(calc((1 - var(--lv,1))*14px));transition:opacity .4s ease,transform .4s ease;}
+.m-check p{font-family:var(--display);font-weight:600;font-size:.78rem;color:#fff;margin-bottom:.35rem;}
+.m-check li{display:flex;align-items:center;gap:.4rem;font-size:.72rem;color:var(--soft);padding:.1rem 0;}
+.m-check svg{width:12px;height:12px;color:#34d27b;flex:none;}
+
+@media (max-width:960px){
+  .scene-in{grid-template-columns:1fr;gap:1rem;}
+  .scene-h{font-size:1.55rem;}
+  .clock{font-size:3.4rem;}
+  .m-check{width:52%;padding:.5rem .6rem;}
+  .m-check p{font-size:.7rem;}
+  .m-check li{font-size:.64rem;}
+}
+
+/* ---------- BRIEFING ---------- */
+.briefing{background:var(--navy);}
+.bf{margin-top:2.4rem;max-width:820px;padding:clamp(1.3rem,4vw,2.2rem);border:1px solid var(--line);border-radius:20px;background:var(--navy-2);}
+.bf fieldset{border:0;margin:0 0 1.8rem;padding:0;min-width:0;}
+.bf legend{padding:0;margin-bottom:1rem;font-family:var(--display);font-weight:600;font-size:1.15rem;color:#fff;}
+.bf .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.bf .f{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1rem;min-width:0;}
+.bf .row .f{margin-bottom:0;}
+.bf .row{margin-bottom:1rem;}
+.bf label{font-size:.88rem;color:var(--soft);}
+.bf label b{color:var(--blue-bright);}
+.bf input,.bf select,.bf textarea{width:100%;font:400 16px/1.4 var(--sans);color:#fff;background:var(--ink);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:.8rem .95rem;min-height:48px;}
+.bf textarea{resize:vertical;min-height:96px;}
+.bf select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236fd8ff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .8rem center;background-size:18px;padding-right:2.6rem;}
+.bf input::placeholder,.bf textarea::placeholder{color:var(--dim);}
+.bf input:focus,.bf select:focus,.bf textarea:focus{outline:2px solid var(--blue-bright);outline-offset:1px;border-color:transparent;}
+.bf .bad{border-color:#ff7b7b;}
+.form-err{margin:0 0 1rem;color:#ff9a9a;font-size:.92rem;}
+.bf-submit{width:100%;padding:1.05rem 1.6rem;font-size:1.02rem;}
+.bf-done{margin-top:1.4rem;padding:1.2rem;border:1px solid rgba(111,216,255,.35);border-radius:14px;background:rgba(46,124,246,.08);display:flex;flex-direction:column;gap:.8rem;}
+.bf-done[hidden]{display:none;}
+.bf-done-t{font-family:var(--display);font-weight:600;color:#fff;font-size:1.1rem;}
+.bf-done textarea{font:400 14px/1.5 var(--sans);}
+.bf .cta-note a{color:var(--blue-bright);text-decoration:underline;}
+
+
+/* ---------- PLANS ---------- */
+.pl-grid{margin-top:2.6rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;align-items:stretch;}
+.pl{position:relative;display:flex;flex-direction:column;padding:1.8rem 1.6rem;border:1px solid var(--line);border-radius:20px;background:var(--navy);}
+.pl-hl{border-color:rgba(111,216,255,.55);background:linear-gradient(160deg,rgba(46,124,246,.16),rgba(255,255,255,.02));}
+.pl-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:.3rem .9rem;border-radius:100px;background:linear-gradient(135deg,var(--blue),var(--blue-bright));color:#04121f;font-size:.8rem;font-weight:600;}
+.pl-tag{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-bright);font-weight:600;}
+.pl h3{margin-top:.4rem;font-size:1.5rem;}
+.pl-sub{margin-top:.4rem;color:var(--soft);font-size:.95rem;}
+.pl-price{margin:1.3rem 0;padding:1.1rem 0;border-top:1px solid var(--line);font-family:var(--display);font-size:2.6rem;font-weight:700;color:#fff;line-height:1;}
+.pl-price small{font-size:1rem;font-weight:600;color:var(--dim);margin-right:.3rem;}
+.pl-price span{font-size:1rem;font-weight:500;color:var(--dim);margin-left:.2rem;}
+.pl .ticks{flex:1;margin-bottom:1.5rem;}
+.pl .ticks li{padding:.35rem 0;font-size:.95rem;}
+.pl .btn{width:100%;}
+.pl-all{margin-top:2.2rem;text-align:center;}
+.pl-all p{font-weight:600;color:#fff;margin-bottom:.6rem;}
+.pl-all ul{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1.4rem;color:var(--soft);font-size:.95rem;}
+.pl-all li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--blue-bright);margin-right:.5rem;vertical-align:middle;}
+.ticks li{display:flex;gap:.7rem;color:var(--paper);}
+.ticks svg{width:18px;height:18px;color:var(--blue-bright);flex:none;margin-top:.25rem;}
+
+/* ---------- FOOTER ---------- */
+footer{background:#040509;border-top:1px solid var(--line);padding:3rem 0 2rem;}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2rem;}
+.foot p{color:var(--dim);font-size:.88rem;margin-top:.7rem;max-width:24em;}
+.foot-links{display:flex;gap:2.5rem;flex-wrap:wrap;}
+.foot-links a{display:block;color:var(--soft);font-size:.9rem;padding:.25rem 0;}
+.foot-links a:hover{color:#fff;}
+.foot-links .fl{display:block;margin-top:.6rem;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);}
+.foot-links .loc{margin:0;max-width:16em;color:var(--soft);font-size:.9rem;}
+.foot-links h3{margin:0 0 .6rem;font-size:.8rem;font-weight:500;color:var(--dim);}
+.copy{margin-top:2.4rem;padding-top:1.4rem;border-top:1px solid var(--line);font-size:.8rem;color:var(--dim);}
+
+/* floating WhatsApp (mobile only) */
+.wa-float{display:none;position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:90;width:56px;height:56px;border-radius:50%;background:#25d366;align-items:center;justify-content:center;color:#fff;}
+.wa-float svg{width:28px;height:28px;}
+.wa-float{transition:opacity .25s ease;}
+.wa-float.away{opacity:0;pointer-events:none;}
+.wa-float:active{transform:scale(.94);}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:960px){
+  .pl-grid{grid-template-columns:1fr;max-width:480px;}
+  .pl-hl{margin:.8rem 0;}
+  .nav-links{display:none;}
+  .menu-btn{display:flex;}
+  .nav .nav-cta{display:none;}
+  .mobile-menu{position:fixed;top:66px;left:0;right:0;z-index:99;background:rgba(6,8,15,.98);border-bottom:1px solid var(--line);padding:.8rem var(--pad) 1.4rem;}
+  .nav.open + .mobile-menu{display:block;}
+  .mobile-menu a{display:block;padding:.9rem 0;border-bottom:1px solid var(--line);color:var(--paper);}
+  .mobile-menu a.btn{margin-top:1rem;border-bottom:0;color:#04121f;}
+  .hero-grid{grid-template-columns:1fr;}
+  .devices{margin:1.5rem auto 0;max-width:500px;}
+  .pf-grid{grid-template-columns:repeat(2,1fr);}
+  .steps{grid-template-columns:1fr;gap:2rem;}
+  .steps::before,.steps::after{top:0;bottom:0;left:21px;right:auto;width:2px;height:auto;transform-origin:top;}
+  .steps::after{transform:scaleY(0);}
+  .steps.in::after{transform:scaleY(1);}
+  html:not(.js) .steps::after{transform:scaleY(1);}
+  .step{padding-left:62px;}
+  .step .n{position:absolute;left:0;top:0;}
+  .step h3{margin-top:.2rem;}
+}
+@media (max-width:720px){
+  .bf .row{grid-template-columns:1fr;}
+  .bf .row .f{margin-bottom:0;}
+  .pf-grid{grid-template-columns:1fr;}
+  .cta-row .btn{width:100%;}
+  .wa-float{display:flex;}
+  .copy{padding-right:4.5rem;}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation:none !important;transition:none !important;}
+  .js .reveal,.js .steps .step{opacity:1;transform:none;}
+  .steps::after{transform:none;}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#topo" aria-label="Eleva Web — início"><img src="img/logo-128.png" width="34" height="34" alt="">Eleva Web</a>
+  <nav class="nav-links" aria-label="Principal">
+    <a href="#portfolio">Demonstrações</a>
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#briefing">Briefing</a>
+    <a href="#planos">Planos</a>
+  </nav>
+  <div class="nav-right">
+    <a class="btn btn-wa btn-sm nav-cta" href="https://wa.me/5521990560053?text=Ol%C3%A1%21%20Conheci%20a%20Eleva%20Web%20pelo%20site%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener" data-track="cta_nav"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.79.47 3.47 1.29 4.92L2 22l5.31-1.39a9.87 9.87 0 0 0 4.73 1.2h.01c5.46 0 9.9-4.45 9.9-9.9C21.95 6.45 17.5 2 12.04 2Zm5.8 14.06c-.24.68-1.4 1.32-1.93 1.4-.5.08-1.1.11-1.79-.11a17.9 17.9 0 0 1-1.72-.63c-3.03-1.31-5-4.35-5.16-4.55-.15-.2-1.24-1.65-1.24-3.15 0-1.5.79-2.24 1.07-2.54.28-.3.61-.38.81-.38h.58c.19 0 .44-.03.68.52.24.55.83 1.9.9 2.04.07.14.12.31.02.5-.1.2-.15.31-.3.48-.14.17-.31.38-.44.5-.14.14-.29.29-.13.57.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.22 1.37.28.14.44.11.6-.07.16-.18.68-.79.87-1.06.19-.27.37-.22.62-.13.25.09 1.6.75 1.87.89.28.14.46.2.53.32.07.11.07.66-.17 1.35Z"/></svg>Chamar no WhatsApp</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
+      <svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+</header>
+<nav class="mobile-menu" id="mobileMenu" aria-label="Menu mobile">
+  <a href="#portfolio">Demonstrações</a>
+  <a href="#como-funciona">Como funciona</a>
+  <a href="#briefing">Briefing</a>
+  <a href="#planos">Planos</a>
+  <a class="btn btn-wa" href="https://wa.me/5521990560053?text=Ol%C3%A1%21%20Conheci%20a%20Eleva%20Web%20pelo%20site%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener" data-track="cta_menu"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.79.47 3.47 1.29 4.92L2 22l5.31-1.39a9.87 9.87 0 0 0 4.73 1.2h.01c5.46 0 9.9-4.45 9.9-9.9C21.95 6.45 17.5 2 12.04 2Zm5.8 14.06c-.24.68-1.4 1.32-1.93 1.4-.5.08-1.1.11-1.79-.11a17.9 17.9 0 0 1-1.72-.63c-3.03-1.31-5-4.35-5.16-4.55-.15-.2-1.24-1.65-1.24-3.15 0-1.5.79-2.24 1.07-2.54.28-.3.61-.38.81-.38h.58c.19 0 .44-.03.68.52.24.55.83 1.9.9 2.04.07.14.12.31.02.5-.1.2-.15.31-.3.48-.14.17-.31.38-.44.5-.14.14-.29.29-.13.57.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.22 1.37.28.14.44.11.6-.07.16-.18.68-.79.87-1.06.19-.27.37-.22.62-.13.25.09 1.6.75 1.87.89.28.14.46.2.53.32.07.11.07.66-.17 1.35Z"/></svg>Chamar no WhatsApp</a>
+</nav>
+
+<main id="topo">
+
+<!-- A · HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="label">Criação de sites profissionais</p>
+      <h1>Seu próximo cliente pode estar procurando por você. <em>O que ele encontra?</em></h1>
+      <p class="sub">Tenha um site profissional que valoriza seu negócio, apresenta seus serviços com clareza e facilita o contato de novos clientes pelo WhatsApp.</p>
+      <div class="cta-row">
+        <a class="btn btn-wa" href="#briefing" data-track="cta_hero">Pedir demonstração</a>
+        <a class="btn btn-ghost" href="#portfolio" data-track="cta_hero_portfolio">Ver demonstrações</a>
+      </div>
+      <ul class="chips" aria-label="O que o site entrega"><li>Layout para celular</li><li>Serviços claros</li><li>Contato direto no WhatsApp</li></ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- E -->
+<section class="scene" id="nascer" data-seconds="14" data-stage="5" aria-label="Animação: seu site nascendo, do briefing ao ar">
+  <div class="scene-stick">
+    <div class="wrap scene-in">
+      <div class="scene-txt">
+        <p class="label">Do briefing ao ar</p>
+        <h2 class="h2 scene-h">Veja o seu site <em>nascer em 24h.</em></h2>
+        <div class="clock" aria-hidden="true"><span id="clk">00:14</span><small>s</small></div>
+        <div class="sbar" aria-hidden="true"><i></i></div>
+        <p class="now"><span>Agora</span><b id="stageTxt" aria-live="polite">No ar</b></p>
+      </div>
+      <div class="mock" aria-hidden="true">
+        <div class="m-bar"><i></i><i></i><i></i>
+          <div class="m-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>seunegocio.com.br</span></div>
+          <span class="m-live">No ar</span>
+        </div>
+        <div class="m-screen">
+          <div class="wf">
+            <span class="cur"></span>
+            <b style="--x:4%;--y:5%;--w:14%;--h:6%;--s:.02"></b>
+            <b style="--x:60%;--y:6%;--w:9%;--h:4%;--s:.06"></b>
+            <b style="--x:72%;--y:6%;--w:9%;--h:4%;--s:.08"></b>
+            <b style="--x:84%;--y:5%;--w:12%;--h:6%;--s:.1"></b>
+            <b class="tx" style="--x:6%;--y:22%;--w:50%;--h:6%;--s:.14;--d:0"></b>
+            <b class="tx" style="--x:6%;--y:31%;--w:42%;--h:6%;--s:.18;--d:.22"></b>
+            <b class="tx" style="--x:6%;--y:40%;--w:30%;--h:6%;--s:.22;--d:.44"></b>
+            <b class="tx" style="--x:6%;--y:53%;--w:44%;--h:2.6%;--s:.26;--d:.6"></b>
+            <b class="tx" style="--x:6%;--y:59%;--w:36%;--h:2.6%;--s:.28;--d:.75"></b>
+            <b class="btn-b" style="--x:6%;--y:67%;--w:22%;--h:8%;--s:.3"></b>
+            <b style="--x:58%;--y:20%;--w:36%;--h:54%;--s:.2"></b>
+            <b style="--x:6%;--y:81%;--w:28%;--h:14%;--s:.32"></b>
+            <b style="--x:36%;--y:81%;--w:28%;--h:14%;--s:.33"></b>
+            <b style="--x:66%;--y:81%;--w:28%;--h:14%;--s:.34"></b>
+          </div>
+          <div class="shot"><img src="img/camila-freitas.jpg" width="800" height="533" alt="" decoding="async"></div>
+          <div class="scan"></div>
+          <span class="tag tag-copy">Texto</span>
+          <span class="tag tag-design">Design</span>
+          <span class="tag tag-rev">Revisão</span>
+          <div class="m-phone"><img src="img/m-camila-freitas.jpg" width="375" height="750" alt="" decoding="async"></div>
+          <div class="m-check">
+            <p>Pronto para o ar</p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Layout para celular</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Botão de WhatsApp</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Publicado</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- D · PORTFÓLIO -->
+<section class="portfolio" id="portfolio">
+  <div class="wrap">
+    <p class="label reveal">Demonstrações</p>
+    <h2 class="h2 reveal">Veja demonstrações de sites profissionais.</h2>
+    <p class="lead reveal">Cada página abaixo é uma demonstração do tipo de site que a Eleva Web desenvolve. Clique e navegue como se fosse o seu cliente.</p>
+    <div class="pf-grid">
+      <a class="pf-card reveal" href="portfolio/espaco-numero-1.html" data-track="portfolio_espaco-numero-1">
+        <div class="pf-img"><img src="img/espaco-numero-1.jpg" width="800" height="533" loading="lazy" decoding="async" alt="Página inicial do site do salão Espaço Nº1"><span class="pf-phone"><img src="img/m-espaco-numero-1.jpg" width="375" height="750" loading="lazy" decoding="async" alt="Versão para celular deste site"></span></div>
+        <div class="pf-body"><h3>Espaço Nº1</h3><p>Site institucional de salão de beleza com apresentação dos serviços e contato direto.</p><span class="pf-go">Ver site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
+      </a>
+      <a class="pf-card reveal" href="portfolio/espci.html" data-track="portfolio_espci">
+        <div class="pf-img"><img src="img/espci.jpg" width="800" height="533" loading="lazy" decoding="async" alt="Página inicial do site da ESPCI Espaço Ciara, em tons escuros e dourado"><span class="pf-phone"><img src="img/m-espci.jpg" width="375" height="750" loading="lazy" decoding="async" alt="Versão para celular deste site"></span></div>
+        <div class="pf-body"><h3>ESPCI · Espaço Ciara</h3><p>Site de salão de beleza com visual sofisticado e chamada para agendar.</p><span class="pf-go">Ver site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
+      </a>
+      <a class="pf-card reveal" href="portfolio/valmir-borges.html" data-track="portfolio_valmir-borges">
+        <div class="pf-img"><img src="img/valmir-borges.jpg" width="800" height="533" loading="lazy" decoding="async" alt="Página inicial do site de Valmir Borges, salão e estética"><span class="pf-phone"><img src="img/m-valmir-borges.jpg" width="375" height="750" loading="lazy" decoding="async" alt="Versão para celular deste site"></span></div>
+        <div class="pf-body"><h3>Valmir Borges</h3><p>Site de salão e estética com apresentação do espaço e botões de contato.</p><span class="pf-go">Ver site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
+      </a>
+      <a class="pf-card reveal" href="portfolio/camila-freitas.html" data-track="portfolio_camila-freitas">
+        <div class="pf-img"><img src="img/camila-freitas.jpg" width="800" height="533" loading="lazy" decoding="async" alt="Página inicial do site do Studio Camila Freitas, com retrato da profissional e botão Agendar"><span class="pf-phone"><img src="img/m-camila-freitas.jpg" width="375" height="750" loading="lazy" decoding="async" alt="Versão para celular deste site"></span></div>
+        <div class="pf-body"><h3>Studio Camila Freitas</h3><p>Site de salão de beleza com serviços detalhados e agendamento pelo WhatsApp.</p><span class="pf-go">Ver site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
+      </a>
+      <a class="pf-card reveal" href="portfolio/nany-spa.html" data-track="portfolio_nany-spa">
+        <div class="pf-img"><img src="img/nany-spa.jpg" width="800" height="533" loading="lazy" decoding="async" alt="Página inicial do site do Nany Spa, spa infantil"><span class="pf-phone"><img src="img/m-nany-spa.jpg" width="375" height="750" loading="lazy" decoding="async" alt="Versão para celular deste site"></span></div>
+        <div class="pf-body"><h3>Nany Spa</h3><p>Site de spa infantil com identidade lúdica e atendimento pelo WhatsApp.</p><span class="pf-go">Ver site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- C · COMO FUNCIONA -->
+<section class="process" id="como-funciona">
+  <div class="wrap">
+    <p class="label reveal">Como funciona</p>
+    <h2 class="h2 reveal">Do briefing ao site no ar, em 5 passos.</h2>
+    <p class="lead reveal">Tudo acontece por aqui e pelo WhatsApp. Sem burocracia, sem reunião obrigatória.</p>
+    <div class="steps" id="steps">
+      <div class="step"><div class="n">1</div><h3>Briefing</h3><p>Você preenche aqui, em minutos.</p></div>
+      <div class="step"><div class="n">2</div><h3>Layout</h3><p>PDF sugerido no WhatsApp informado.</p></div>
+      <div class="step"><div class="n">3</div><h3>Aprovação</h3><p>Confirma ou pede ajuste no zap.</p></div>
+      <div class="step"><div class="n">4</div><h3>Entrega</h3><p>Desenvolvemos e publicamos.</p></div>
+      <div class="step"><div class="n">5</div><h3>Pagamento</h3><p>Fecha e entra em produção.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- D · BRIEFING -->
+<section class="briefing" id="briefing">
+  <div class="wrap">
+    <p class="label reveal">Passo 1 · Briefing</p>
+    <h2 class="h2 reveal">Conte sobre o seu negócio. As respostas seguem pelo WhatsApp.</h2>
+    <p class="lead reveal">Preencha o que souber. Ao enviar, o WhatsApp abre com tudo pronto e você só confirma o envio. Nada é guardado neste site.</p>
+
+    <form class="bf reveal" id="briefForm" novalidate>
+      <fieldset>
+        <legend>Plano</legend>
+        <div class="f"><label for="b_plano">Plano de interesse</label>
+          <select id="b_plano" name="plano"><option value="">Ainda não sei</option><option>BioLink</option><option>Landing page</option><option>Site profissional</option></select></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Sobre você</legend>
+        <div class="row">
+          <div class="f"><label for="b_nome">Seu nome <b>*</b></label><input id="b_nome" name="nome" type="text" autocomplete="name" maxlength="80" required></div>
+          <div class="f"><label for="b_zap">Seu WhatsApp (para receber o layout) <b>*</b></label><input id="b_zap" name="zap" type="tel" inputmode="tel" autocomplete="tel" placeholder="(21) 90000-0000" maxlength="25" required></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Negócio</legend>
+        <div class="row">
+          <div class="f"><label for="b_negocio">Nome do negócio <b>*</b></label><input id="b_negocio" name="negocio" type="text" maxlength="80" required></div>
+          <div class="f"><label for="b_cidade">Cidade / bairro</label><input id="b_cidade" name="cidade" type="text" placeholder="Ex.: Centro, Nova Iguaçu, RJ" maxlength="80"></div>
+        </div>
+        <div class="f"><label for="b_desc">O que o seu negócio faz? <b>*</b></label><textarea id="b_desc" name="desc" rows="3" maxlength="500" required></textarea></div>
+        <div class="row">
+          <div class="f"><label for="b_obj">Objetivo do site</label>
+            <select id="b_obj" name="obj"><option value="">Escolha...</option><option>Receber mais contatos no WhatsApp</option><option>Apresentar meus serviços</option><option>Mostrar meus trabalhos</option><option>Passar mais profissionalismo</option><option>Outro</option></select></div>
+          <div class="f"><label for="b_publico">Público-alvo</label><input id="b_publico" name="publico" type="text" placeholder="Quem você quer atrair?" maxlength="120"></div>
+        </div>
+        <div class="f"><label for="b_info">Serviços e informações importantes</label><textarea id="b_info" name="info" rows="3" maxlength="600" placeholder="Serviços, horários, diferenciais, o que não pode faltar no site..."></textarea></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Identidade visual</legend>
+        <div class="row">
+          <div class="f"><label for="b_estilo">Estilo desejado</label>
+            <select id="b_estilo" name="estilo"><option value="">Escolha...</option><option>Elegante</option><option>Moderno</option><option>Clean e minimalista</option><option>Divertido e colorido</option><option>Sofisticado (tons escuros)</option><option>Ainda não sei</option></select></div>
+          <div class="f"><label for="b_cores">Cores preferidas</label><input id="b_cores" name="cores" type="text" placeholder="Ex.: dourado e preto" maxlength="80"></div>
+        </div>
+        <div class="row">
+          <div class="f"><label for="b_logo">Você tem logotipo?</label>
+            <select id="b_logo" name="logo"><option value="">Escolha...</option><option>Sim, vou enviar no WhatsApp</option><option>Não tenho</option></select></div>
+          <div class="f"><label for="b_ref">Site de referência (se tiver)</label><input id="b_ref" name="ref" type="text" placeholder="Um site que você gosta" maxlength="120"></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Links</legend>
+        <div class="f"><label for="b_links">Instagram, site atual ou outros links</label><input id="b_links" name="links" type="text" maxlength="160"></div>
+      </fieldset>
+
+      <p class="form-err" id="bErr" role="alert" hidden>Preencha os campos marcados com * para continuar.</p>
+      <button class="btn btn-wa bf-submit" type="submit" data-track="briefing_submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.79.47 3.47 1.29 4.92L2 22l5.31-1.39a9.87 9.87 0 0 0 4.73 1.2h.01c5.46 0 9.9-4.45 9.9-9.9C21.95 6.45 17.5 2 12.04 2Zm5.8 14.06c-.24.68-1.4 1.32-1.93 1.4-.5.08-1.1.11-1.79-.11a17.9 17.9 0 0 1-1.72-.63c-3.03-1.31-5-4.35-5.16-4.55-.15-.2-1.24-1.65-1.24-3.15 0-1.5.79-2.24 1.07-2.54.28-.3.61-.38.81-.38h.58c.19 0 .44-.03.68.52.24.55.83 1.9.9 2.04.07.14.12.31.02.5-.1.2-.15.31-.3.48-.14.17-.31.38-.44.5-.14.14-.29.29-.13.57.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.22 1.37.28.14.44.11.6-.07.16-.18.68-.79.87-1.06.19-.27.37-.22.62-.13.25.09 1.6.75 1.87.89.28.14.46.2.53.32.07.11.07.66-.17 1.35Z"/></svg>Enviar briefing pelo WhatsApp</button>
+      <p class="cta-note">O WhatsApp abre com as respostas prontas. O envio só acontece quando você tocar em enviar lá.</p>
+      <div class="bf-done" id="bDone" hidden>
+        <p class="bf-done-t">Suas respostas estão prontas.</p>
+        <p class="cta-note" style="margin-top:.2rem">Se o WhatsApp não abriu sozinho, toque no botão abaixo. Se mesmo assim não abrir, copie a mensagem e cole numa conversa com a Eleva Web.</p>
+        <a class="btn btn-wa" id="bOpen" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.79.47 3.47 1.29 4.92L2 22l5.31-1.39a9.87 9.87 0 0 0 4.73 1.2h.01c5.46 0 9.9-4.45 9.9-9.9C21.95 6.45 17.5 2 12.04 2Zm5.8 14.06c-.24.68-1.4 1.32-1.93 1.4-.5.08-1.1.11-1.79-.11a17.9 17.9 0 0 1-1.72-.63c-3.03-1.31-5-4.35-5.16-4.55-.15-.2-1.24-1.65-1.24-3.15 0-1.5.79-2.24 1.07-2.54.28-.3.61-.38.81-.38h.58c.19 0 .44-.03.68.52.24.55.83 1.9.9 2.04.07.14.12.31.02.5-.1.2-.15.31-.3.48-.14.17-.31.38-.44.5-.14.14-.29.29-.13.57.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.22 1.37.28.14.44.11.6-.07.16-.18.68-.79.87-1.06.19-.27.37-.22.62-.13.25.09 1.6.75 1.87.89.28.14.46.2.53.32.07.11.07.66-.17 1.35Z"/></svg>Abrir WhatsApp</a>
+        <textarea id="bText" readonly rows="6" aria-label="Mensagem do briefing"></textarea>
+        <button class="btn btn-ghost" type="button" id="bCopy">Copiar mensagem</button>
+      </div>
+      <noscript><p class="cta-note">Seu navegador está com o JavaScript desativado. <a href="https://wa.me/5521990560053?text=Ol%C3%A1%21%20Conheci%20a%20Eleva%20Web%20pelo%20site%20e%20quero%20entender%20como%20funciona%20a%20cria%C3%A7%C3%A3o%20de%20um%20site%20profissional%20para%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Chame direto no WhatsApp</a> e envie as informações por lá.</p></noscript>
+    </form>
+  </div>
+</section>
+
+
+<!-- E · ORÇAMENTOS -->
+<section class="plans" id="planos">
+  <div class="wrap">
+    <p class="label reveal">Orçamentos</p>
+    <h2 class="h2 reveal">Escolha o formato ideal</h2>
+    <p class="lead reveal">Planos mensais com hospedagem, domínio e manutenção inclusos.</p>
+    <div class="pl-grid">
+      <article class="pl reveal">
+        <p class="pl-tag">Para redes sociais</p>
+        <h3>BioLink</h3>
+        <p class="pl-sub">Seu perfil com cara de marca profissional.</p>
+        
+        <ul class="ticks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Até 8 botões de acesso rápido</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Integração com WhatsApp</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Identidade visual da sua marca</li></ul>
+        <a class="btn btn-ghost" href="#briefing" data-plano="BioLink" data-track="plano_biolink">Pedir demonstração</a>
+      </article>
+      <article class="pl pl-hl reveal">
+        <span class="pl-badge">Ideal para anúncios</span>
+        <p class="pl-tag">Para captar clientes</p>
+        <h3>Landing page</h3>
+        <p class="pl-sub">Uma página feita para gerar contatos.</p>
+        
+        <ul class="ticks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Formulário de contato</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Integração com WhatsApp</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Pronta para tráfego pago</li></ul>
+        <a class="btn btn-wa" href="#briefing" data-plano="Landing page" data-track="plano_landing">Pedir demonstração</a>
+      </article>
+      <article class="pl reveal">
+        <p class="pl-tag">Para empresas</p>
+        <h3>Site profissional</h3>
+        <p class="pl-sub">A presença completa da sua empresa.</p>
+        
+        <ul class="ticks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Início, Sobre, Serviços, Blog e Contato</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Preparado para aparecer no Google</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Layout para celular, tablet e computador</li></ul>
+        <a class="btn btn-ghost" href="#briefing" data-plano="Site profissional" data-track="plano_site">Pedir demonstração</a>
+      </article>
+    </div>
+    <div class="pl-all reveal"><p>Todos incluem</p><ul><li>Hospedagem</li><li>Domínio</li><li>SSL</li><li>Celular, tablet e computador</li></ul></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#topo"><img src="img/logo-128.png" width="34" height="34" alt="">Eleva Web</a>
+        <p>Criação de sites profissionais para negócios que querem se apresentar melhor.</p>
+      </div>
+      <div class="foot-links">
+        <div><h3>Navegação</h3><a href="#topo">Início</a><a href="#portfolio">Demonstrações</a><a href="#como-funciona">Como funciona</a><a href="#briefing">Briefing</a><a href="#planos">Orçamentos</a></div>
+        <div><h3>Contato</h3>
+          <span class="fl">WhatsApp</span><a href="https://wa.me/5521990560053?text=Ol%C3%A1%21%20Conheci%20a%20Eleva%20Web%20pelo%20site%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener" data-track="footer_whatsapp">(21) 99056-0053</a>
+          <span class="fl">E-mail</span><a href="mailto:Elevaweb@gmail.com" data-track="footer_email">Elevaweb@gmail.com</a>
+          <span class="fl">Instagram</span><a href="https://www.instagram.com/elevaweb.1/" target="_blank" rel="noopener" data-track="footer_instagram">@elevaweb.1</a>
+        </div>
+        <div><h3>Localização</h3><p class="loc">Rio de Janeiro, RJ • Atendimento online em todo o Brasil</p></div>
+      </div>
+    </div>
+    <p class="copy">© 2026 Eleva Web. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5521990560053?text=Ol%C3%A1%21%20Conheci%20a%20Eleva%20Web%20pelo%20site%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener" aria-label="Chamar a Eleva Web no WhatsApp" data-track="cta_floating"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.79.47 3.47 1.29 4.92L2 22l5.31-1.39a9.87 9.87 0 0 0 4.73 1.2h.01c5.46 0 9.9-4.45 9.9-9.9C21.95 6.45 17.5 2 12.04 2Zm5.8 14.06c-.24.68-1.4 1.32-1.93 1.4-.5.08-1.1.11-1.79-.11a17.9 17.9 0 0 1-1.72-.63c-3.03-1.31-5-4.35-5.16-4.55-.15-.2-1.24-1.65-1.24-3.15 0-1.5.79-2.24 1.07-2.54.28-.3.61-.38.81-.38h.58c.19 0 .44-.03.68.52.24.55.83 1.9.9 2.04.07.14.12.31.02.5-.1.2-.15.31-.3.48-.14.17-.31.38-.44.5-.14.14-.29.29-.13.57.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.22 1.37.28.14.44.11.6-.07.16-.18.68-.79.87-1.06.19-.27.37-.22.62-.13.25.09 1.6.75 1.87.89.28.14.46.2.53.32.07.11.07.66-.17 1.35Z"/></svg></a>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  var btn=document.getElementById('menuBtn');
+  var menu=document.getElementById('mobileMenu');
+  window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',window.scrollY>30);},{passive:true});
+
+  function setMenu(open){
+    nav.classList.toggle('open',open);
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    btn.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');
+  }
+  btn.addEventListener('click',function(){setMenu(!nav.classList.contains('open'));});
+  menu.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false);});
+
+  /* reveal on scroll; everything is forced visible after 3s as a safety net */
+  var els=document.querySelectorAll('.reveal,#steps');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.12,rootMargin:'0px 0px -30px 0px'});
+    els.forEach(function(el){io.observe(el);});
+  } else { els.forEach(function(el){el.classList.add('in');}); }
+  setTimeout(function(){els.forEach(function(el){el.classList.add('in');});},3000);
+
+  /* floating WhatsApp button steps aside while a main CTA is visible, so it never covers it */
+  var fl=document.querySelector('.wa-float');
+  if(fl&&'IntersectionObserver' in window){
+    var vis=new Set();
+    var fio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)vis.add(e.target);else vis.delete(e.target);});fl.classList.toggle('away',vis.size>0);});
+    document.querySelectorAll('main .btn-wa').forEach(function(b){fio.observe(b);});
+  }
+
+  /* cena "site nascendo": temporizador de 14s (data-seconds) que começa quando a seção aparece na tela (reinicia ao atualizar a página) */
+  (function(){
+    var sc=document.getElementById('nascer'); if(!sc)return;
+    var clk=document.getElementById('clk'), st=document.getElementById('stageTxt');
+    var TOTAL=parseFloat(sc.getAttribute('data-seconds'))||14;
+    var STAGES=[[0,'Briefing recebido'],[.12,'Estrutura e wireframe'],[.35,'Texto e chamadas'],[.52,'Design com a sua identidade'],[.75,'Revisão final'],[.88,'Publicado · No ar']];
+    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var lastStage=-1;
+    function seg(p,a,b){return Math.min(1,Math.max(0,(p-a)/(b-a)));}
+    function pad(n){return (n<10?'0':'')+n;}
+    function render(p){
+      var secs=Math.round(p*TOTAL);
+      clk.textContent=pad(Math.floor(secs/60))+':'+pad(secs%60);
+      var s=0; for(var i=0;i<STAGES.length;i++){if(p>=STAGES[i][0])s=i;}
+      if(s!==lastStage){lastStage=s;sc.setAttribute('data-stage',s);st.textContent=STAGES[s][1];st.classList.remove('swap');void st.offsetWidth;st.classList.add('swap');}
+      var cp=seg(p,.28,.5), ds=seg(p,.52,.74), sw=0, so=0;
+      if(p>=.28&&p<.52){sw=cp;so=(cp>0&&cp<1)?1:0;}
+      if(p>=.52&&p<.76){sw=ds;so=(ds>0&&ds<1)?1:0;}
+      var m=sc.style;
+      m.setProperty('--p',p.toFixed(4));
+      m.setProperty('--wf',seg(p,0,.3).toFixed(4));
+      m.setProperty('--cp',cp.toFixed(4));
+      m.setProperty('--ds',ds.toFixed(4));
+      m.setProperty('--sc',sw.toFixed(4));
+      m.setProperty('--so',so);
+      m.setProperty('--ph',seg(p,.75,.86).toFixed(4));
+      m.setProperty('--lv',p>=.88?1:0);
+    }
+    if(reduce){render(1);return;}
+    var t0=0;
+    function tick(now){
+      if(!t0)t0=now;
+      var p=Math.min(1,(now-t0)/(TOTAL*1000));
+      render(p);
+      if(p<1)requestAnimationFrame(tick);
+    }
+    render(0);
+    if('IntersectionObserver' in window){
+      var io2=new IntersectionObserver(function(es){
+        if(es[0].isIntersecting){io2.disconnect();requestAnimationFrame(tick);}
+      },{threshold:.5});
+      io2.observe(sc);
+    } else {requestAnimationFrame(tick);}
+  })();
+
+  /* analytics hooks: only fire if gtag / dataLayer already exist on the page (nothing is installed here) */
+  function track(name,params){
+    try{
+      if(typeof window.gtag==='function'){window.gtag('event',name,params||{});}
+      else if(Array.isArray(window.dataLayer)){window.dataLayer.push({event:name,params:params||{}});}
+    }catch(e){}
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('[data-track]');
+    if(a)track(a.getAttribute('data-track'),{link_url:a.getAttribute('href')});
+  });
+
+  /* plan buttons preselect the plan in the briefing */
+  document.querySelectorAll('[data-plano]').forEach(function(a){a.addEventListener('click',function(){var s=document.getElementById('b_plano');if(s){s.value=a.getAttribute('data-plano');}});});
+
+  /* briefing -> WhatsApp */
+  var NUM='5521990560053';
+  var form=document.getElementById('briefForm');
+  if(form){
+    var err=document.getElementById('bErr'),done=document.getElementById('bDone'),openA=document.getElementById('bOpen'),txt=document.getElementById('bText'),cp=document.getElementById('bCopy');
+    var val=function(n){var el=form.elements[n];return el?String(el.value||'').replace(/\s+/g,' ').trim():'';};
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var bad=false;
+      form.querySelectorAll('[required]').forEach(function(el){
+        var ok=el.value.trim().length>0;
+        if(el.name==='zap'){ok=el.value.replace(/\D/g,'').length>=10;}
+        el.classList.toggle('bad',!ok); if(!ok){bad=true;}
+      });
+      err.hidden=!bad;
+      if(bad){var f=form.querySelector('.bad');if(f){f.focus();}return;}
+      var L=[['Plano','plano'],['Nome','nome'],['WhatsApp','zap'],['Negócio','negocio'],['Cidade/bairro','cidade'],['O que faz','desc'],['Objetivo do site','obj'],['Público-alvo','publico'],['Serviços e informações','info'],['Estilo desejado','estilo'],['Cores preferidas','cores'],['Logotipo','logo'],['Site de referência','ref'],['Links','links']];
+      var t='*Briefing — Site profissional (Eleva Web)*\n';
+      L.forEach(function(p){var v=val(p[1]);if(v){t+='\n*'+p[0]+':* '+v;}});
+      var url='https://wa.me/'+NUM+'?text='+encodeURIComponent(t);
+      openA.href=url; txt.value=t; done.hidden=false;
+      track('briefing_submit',{link_url:'whatsapp'});
+      var w=null;
+      try{w=window.open(url,'_blank','noopener');}catch(x){}
+      if(!w){done.scrollIntoView({behavior:'smooth',block:'center'});}
+    });
+    cp.addEventListener('click',function(){
+      var ok=function(){cp.textContent='Mensagem copiada!';};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt.value).then(ok,function(){txt.select();try{document.execCommand('copy');ok();}catch(x){}});}
+      else{txt.select();try{document.execCommand('copy');ok();}catch(x){}}
+    });
+    form.addEventListener('input',function(e){if(e.target.classList)e.target.classList.remove('bad');});
+  }
+  document.querySelectorAll('details[data-track-faq]').forEach(function(d){
+    d.addEventListener('toggle',function(){if(d.open)track('faq_open',{question:d.getAttribute('data-track-faq')});});
+  });
+})();
+</script>
+</body>
+</html>
+
+</body></html>

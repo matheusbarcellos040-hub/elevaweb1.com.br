@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Valmir Borges Salão de Beleza & Estética | Nilópolis, RJ</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Valmir Borges Salão de Beleza & Estética | Nilópolis, RJ">
+<meta property="og:description" content="Salão de beleza e estética em Nilópolis, RJ desde 2007. Corte de cabelo, coloração, manicure, pedicure, penteados e podologia. Agende pelo WhatsApp.">
+
+<meta name="description" content="Salão de beleza e estética em Nilópolis, RJ desde 2007. Corte de cabelo, coloração, manicure, pedicure, penteados e podologia. Agende pelo WhatsApp.">
+<meta name="theme-color" content="#0E2E8F">
+<link rel="icon" href="img/valmir-borges-favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#FAF7F1;
+    --ivory-deep:#F1EAE0;
+    --ink:#221F1B;
+    --stone:#847C73;
+    --stone-soft:#B7AFA4;
+    --blue:#0E2E8F;
+    --blue-2:#1240B8;
+    --aqua:#49D3DB;
+    --gold:#B08B54;
+    --gold-soft:#D8C39A;
+    --white:#FFFFFF;
+    --line:#E4DACB;
+    --shadow:0 20px 50px -25px rgba(14,46,143,0.35);
+    --gradient:linear-gradient(150deg, var(--blue) 0%, var(--blue-2) 45%, var(--aqua) 100%);
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Manrope',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;margin:0;padding:0;}
+  h1,h2,h3{font-family:'Fraunces',serif;font-weight:500;margin:0;color:var(--ink);}
+  p{margin:0;}
+  button{font-family:inherit;cursor:pointer;}
+
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+
+  .wrap{
+    width:100%;
+    max-width:1160px;
+    margin:0 auto;
+    padding:0 22px;
+  }
+
+  .eyebrow{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Manrope',sans-serif;
+    font-size:12.5px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:700;
+    margin-bottom:14px;
+  }
+  .eyebrow .rule{width:26px;height:1px;background:var(--gold-soft);display:inline-block;}
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    padding:15px 26px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:14.5px;
+    letter-spacing:.01em;
+    border:1px solid transparent;
+    transition:transform .35s var(--ease), box-shadow .35s var(--ease), background .35s var(--ease);
+    white-space:nowrap;
+  }
+  .btn-primary{
+    background:var(--gradient);
+    color:var(--white);
+    box-shadow:var(--shadow);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 24px 46px -20px rgba(14,46,143,.5);}
+  .btn-ghost{
+    background:transparent;
+    color:var(--ink);
+    border-color:rgba(34,31,27,.22);
+  }
+  .btn-ghost:hover{border-color:var(--ink);}
+  .btn-ghost-light{
+    background:rgba(255,255,255,.08);
+    color:var(--white);
+    border-color:rgba(255,255,255,.55);
+    backdrop-filter:blur(6px);
+  }
+  .btn-ghost-light:hover{background:rgba(255,255,255,.18);}
+
+  /* ---------- swoosh signature mark (defined once, reused) ---------- */
+  .svg-defs{position:absolute;width:0;height:0;overflow:hidden;}
+
+  .swoosh{width:34px;height:46px;flex-shrink:0;}
+  .swoosh-row{display:flex;align-items:center;justify-content:center;gap:16px;}
+  .swoosh-row .line{height:1px;flex:1;max-width:120px;background:linear-gradient(90deg,transparent,var(--gold-soft),transparent);}
+
+  /* ---------- header ---------- */
+  .site-header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    padding:14px 0;
+    transition:background .4s var(--ease), box-shadow .4s var(--ease), padding .4s var(--ease);
+  }
+  .site-header .wrap{display:flex;align-items:center;justify-content:space-between;}
+  .site-header.is-scrolled{
+    background:rgba(250,247,241,.86);
+    backdrop-filter:blur(14px) saturate(1.4);
+    box-shadow:0 1px 0 var(--line), 0 18px 30px -26px rgba(14,46,143,.25);
+    padding:9px 0;
+  }
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand img{height:34px;width:auto;}
+  .brand span{
+    font-family:'Fraunces',serif;
+    font-size:17px;
+    letter-spacing:.02em;
+    color:var(--ink);
+    line-height:1.05;
+  }
+  .brand small{display:block;font-family:'Manrope',sans-serif;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--stone);font-weight:700;margin-top:2px;}
+
+  .main-nav{display:none;align-items:center;gap:34px;}
+  .main-nav a{
+    font-size:13.5px;font-weight:600;letter-spacing:.03em;color:var(--ink);
+    position:relative;padding:4px 0;
+  }
+  .main-nav a::after{
+    content:"";position:absolute;left:0;bottom:0;width:0;height:1.5px;background:var(--gradient);
+    transition:width .3s var(--ease);
+  }
+  .main-nav a:hover::after{width:100%;}
+  .header-actions{display:flex;align-items:center;gap:12px;}
+  .header-actions .btn-primary{display:none;padding:11px 20px;font-size:13.5px;}
+
+  .nav-toggle{
+    display:flex;align-items:center;justify-content:center;
+    width:42px;height:42px;border-radius:50%;
+    background:var(--white);border:1px solid var(--line);
+  }
+  .nav-toggle svg{width:18px;height:18px;}
+
+  .mobile-nav{
+    position:fixed;inset:0;z-index:99;
+    background:var(--ivory);
+    padding:96px 28px 40px;
+    display:flex;flex-direction:column;gap:0;
+    transform:translateY(-8px);
+    opacity:0;visibility:hidden;
+    transition:opacity .35s var(--ease), transform .35s var(--ease), visibility .35s;
+  }
+  .mobile-nav.is-open{opacity:1;visibility:visible;transform:translateY(0);}
+  .mobile-nav a{
+    font-family:'Fraunces',serif;font-size:28px;font-weight:400;
+    padding:16px 0;border-bottom:1px solid var(--line);color:var(--ink);
+  }
+  .mobile-nav .btn-primary{margin-top:28px;width:100%;padding:17px;}
+  .mobile-nav .mn-contact{margin-top:auto;padding-top:30px;color:var(--stone);font-size:13px;line-height:1.7;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    align-items:flex-end;
+    background:#111 url('img/valmir-borges-a3aca066.webp') center 22%/cover no-repeat;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(14,20,40,.20) 0%, rgba(12,16,30,.18) 32%, rgba(10,12,20,.72) 78%, rgba(8,10,16,.88) 100%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(100deg, rgba(14,46,143,.20), transparent 55%);
+    mix-blend-mode:multiply;
+  }
+  .hero-inner{position:relative;z-index:2;padding:0 22px 56px;width:100%;color:var(--white);}
+  .hero-inner .eyebrow{color:var(--gold-soft);}
+  .hero-inner .eyebrow .rule{background:rgba(216,195,154,.6);}
+  .hero h1{
+    font-size:clamp(34px,8.4vw,58px);
+    line-height:1.06;
+    font-weight:400;
+    color:var(--white);
+    max-width:15ch;
+    letter-spacing:-.01em;
+  }
+  .hero h1 em{font-style:italic;font-weight:500;background:linear-gradient(95deg,var(--aqua),#EAF6F0 60%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .hero p{
+    margin-top:18px;
+    max-width:42ch;
+    font-size:15.5px;
+    line-height:1.65;
+    color:rgba(255,255,255,.86);
+  }
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;}
+  .hero-scroll{
+    position:absolute;left:50%;bottom:20px;transform:translateX(-50%);
+    z-index:2;width:26px;height:42px;border:1.5px solid rgba(255,255,255,.55);
+    border-radius:20px;display:flex;justify-content:center;padding-top:8px;
+  }
+  .hero-scroll span{width:3px;height:7px;border-radius:2px;background:var(--white);animation:scrollDot 2.2s infinite;}
+  @keyframes scrollDot{0%{opacity:1;transform:translateY(0);}70%{opacity:0;transform:translateY(10px);}100%{opacity:0;}}
+
+  /* ---------- brand strip ---------- */
+  .brand-strip{
+    background:var(--ivory);
+    padding:38px 0;
+    text-align:center;
+  }
+  .brand-strip .swoosh-row{margin-bottom:12px;}
+  .brand-strip p{
+    font-family:'Fraunces',serif;font-style:italic;font-weight:400;
+    font-size:16px;color:var(--stone);
+    letter-spacing:.01em;
+  }
+  .brand-strip strong{color:var(--ink);font-weight:500;font-style:normal;}
+
+  /* ---------- section shared ---------- */
+  section{padding:78px 0;}
+  .section-head{margin-bottom:40px;max-width:46ch;}
+  .section-head h2{font-size:clamp(28px,5.6vw,40px);font-weight:400;letter-spacing:-.01em;}
+  .section-head h2 em{font-style:italic;color:var(--blue);font-weight:500;}
+  .section-head p{margin-top:14px;color:var(--stone);font-size:15px;line-height:1.7;}
+
+  /* ---------- services ---------- */
+  .services{background:var(--white);}
+  .service-list{border-top:1px solid var(--line);}
+  .service-item{
+    display:grid;
+    grid-template-columns:52px 1fr;
+    gap:18px;
+    padding:26px 0;
+    border-bottom:1px solid var(--line);
+    align-items:flex-start;
+  }
+  .service-icon{
+    width:52px;height:52px;border-radius:50%;
+    background:var(--ivory);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--gold);
+    flex-shrink:0;
+  }
+  .service-icon svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.4;}
+  .service-item h3{font-size:19px;font-weight:500;margin-bottom:5px;}
+  .service-item p{color:var(--stone);font-size:14px;line-height:1.6;max-width:44ch;}
+  .service-num{
+    font-family:'Fraunces',serif;font-style:italic;color:var(--stone-soft);
+    font-size:13px;justify-self:end;align-self:center;display:none;
+  }
+
+  /* ---------- gallery ---------- */
+  .gallery{background:var(--ivory-deep);}
+  .gallery-track{
+    display:flex;gap:16px;
+    overflow-x:auto;
+    padding:4px 22px 26px;
+    margin:0 -22px;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .gallery-track::-webkit-scrollbar{display:none;}
+  .gallery-card{
+    scroll-snap-align:start;
+    flex:0 0 auto;
+    width:72vw;
+    max-width:300px;
+    border-radius:18px;
+    overflow:hidden;
+    background:var(--white);
+    box-shadow:0 24px 46px -30px rgba(34,31,27,.35);
+    position:relative;
+  }
+  .gallery-card .frame{aspect-ratio:3/4;overflow:hidden;}
+  .gallery-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease);}
+  .gallery-card:hover img{transform:scale(1.045);}
+  .gallery-card figcaption{
+    padding:14px 16px 16px;
+    font-family:'Fraunces',serif;font-size:15px;font-weight:500;
+    display:flex;align-items:center;justify-content:space-between;
+    color:var(--ink);
+  }
+  .gallery-card figcaption small{
+    font-family:'Manrope',sans-serif;font-weight:700;font-size:10px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--gold);
+  }
+  .gallery-hint{display:flex;align-items:center;gap:8px;color:var(--stone);font-size:12.5px;margin-top:2px;}
+  .gallery-hint svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.5;animation:swipeHint 1.8s infinite;}
+  @keyframes swipeHint{0%,100%{transform:translateX(0);}50%{transform:translateX(5px);}}
+
+  /* ---------- about ---------- */
+  .about{background:var(--white);}
+  .about-grid{display:grid;grid-template-columns:1fr;gap:40px;align-items:center;}
+  .about-media{position:relative;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);}
+  .about-media img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5;}
+  .about-media .tag{
+    position:absolute;left:18px;bottom:18px;
+    background:rgba(250,247,241,.92);backdrop-filter:blur(6px);
+    padding:10px 16px;border-radius:12px;
+    font-family:'Fraunces',serif;font-style:italic;font-size:13.5px;color:var(--ink);
+    box-shadow:0 12px 24px -14px rgba(0,0,0,.25);
+  }
+  .about-text p.lede{font-size:16px;line-height:1.75;color:var(--ink);}
+  .about-text p.lede + p{margin-top:14px;color:var(--stone);font-size:14.5px;line-height:1.75;}
+  .badges{display:grid;grid-template-columns:1fr;gap:14px;margin-top:32px;}
+  .badge{
+    display:flex;align-items:center;gap:14px;
+    padding:16px;border:1px solid var(--line);border-radius:14px;
+  }
+  .badge .ic{
+    width:40px;height:40px;border-radius:50%;flex-shrink:0;
+    background:var(--gradient);display:flex;align-items:center;justify-content:center;
+  }
+  .badge .ic svg{width:19px;height:19px;stroke:var(--white);fill:none;stroke-width:1.6;}
+  .badge strong{display:block;font-size:14px;font-weight:700;}
+  .badge span{display:block;font-size:12.5px;color:var(--stone);margin-top:2px;}
+
+  /* ---------- location ---------- */
+  .location{background:var(--ivory-deep);}
+  .loc-grid{display:grid;grid-template-columns:1fr;gap:28px;}
+  .loc-card{
+    background:var(--white);border-radius:20px;padding:30px 26px;
+    box-shadow:0 24px 50px -32px rgba(34,31,27,.3);
+  }
+  .loc-row{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);}
+  .loc-row:last-of-type{border-bottom:none;}
+  .loc-row .ic{width:20px;height:20px;flex-shrink:0;margin-top:2px;color:var(--gold);}
+  .loc-row .ic svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5;}
+  .loc-row strong{display:block;font-size:14px;font-weight:700;margin-bottom:3px;}
+  .loc-row span, .loc-row a{display:block;font-size:13.5px;color:var(--stone);line-height:1.6;}
+  .loc-row a:hover{color:var(--blue);}
+  .loc-card .btn{margin-top:22px;width:100%;}
+  .map-frame{
+    border-radius:20px;overflow:hidden;height:340px;
+    border:1px solid var(--line);
+    filter:grayscale(.15) contrast(1.02);
+  }
+  .map-frame iframe{width:100%;height:100%;border:0;}
+
+  /* ---------- footer ---------- */
+  .site-footer{background:var(--ink);color:rgba(250,247,241,.72);padding:56px 0 30px;}
+  .footer-top{display:flex;flex-direction:column;gap:30px;padding-bottom:34px;border-bottom:1px solid rgba(250,247,241,.14);}
+  .footer-brand{display:flex;align-items:center;gap:12px;}
+  .footer-brand img{height:36px;filter:brightness(0) invert(1);opacity:.92;}
+  .footer-brand div p{font-family:'Fraunces',serif;font-size:18px;color:var(--white);}
+  .footer-brand div small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-soft);margin-top:2px;}
+  .footer-cols{display:grid;grid-template-columns:1fr;gap:26px;font-size:13.5px;}
+  .footer-cols h4{font-family:'Manrope',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(250,247,241,.45);margin-bottom:12px;font-weight:700;}
+  .footer-cols a, .footer-cols span{display:block;color:rgba(250,247,241,.78);line-height:2;}
+  .footer-cols a:hover{color:var(--aqua);}
+  .footer-bottom{display:flex;flex-direction:column;gap:10px;padding-top:24px;font-size:12px;color:rgba(250,247,241,.4);}
+
+  /* ---------- whatsapp float ---------- */
+  .whatsapp-float{
+    position:fixed;right:18px;bottom:18px;z-index:90;
+    width:58px;height:58px;border-radius:50%;
+    background:#25D366;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 14px 30px -10px rgba(37,211,102,.6);
+    transition:transform .3s var(--ease);
+  }
+  .whatsapp-float:hover{transform:scale(1.06);}
+  .whatsapp-float svg{width:28px;height:28px;fill:var(--white);}
+  .whatsapp-float::before{
+    content:"";position:absolute;inset:0;border-radius:50%;
+    box-shadow:0 0 0 0 rgba(37,211,102,.55);
+    animation:pulseRing 2.6s infinite;
+  }
+  @keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(37,211,102,.45);}70%{box-shadow:0 0 0 16px rgba(37,211,102,0);}100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease);}
+  .reveal.is-visible{opacity:1;transform:translateY(0);}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1;transform:none;transition:none;}
+    .whatsapp-float::before{animation:none;}
+    .hero-scroll span{animation:none;}
+    .gallery-hint svg{animation:none;}
+  }
+
+  /* ---------- tablet ---------- */
+  @media (min-width:640px){
+    .about-grid{grid-template-columns:1fr;}
+    .badges{grid-template-columns:1fr 1fr;}
+    .loc-grid{grid-template-columns:1fr;}
+    .gallery-card{width:44vw;}
+  }
+
+  /* ---------- desktop ---------- */
+  @media (min-width:960px){
+    .wrap{padding:0 40px;}
+    .main-nav{display:flex;}
+    .nav-toggle{display:none;}
+    .header-actions .btn-primary{display:inline-flex;}
+    .hero-inner{padding:0 40px 84px;}
+    section{padding:120px 0;}
+    .services-grid{display:grid;grid-template-columns:1.1fr 1.4fr;gap:60px;}
+    .service-list{border-top:none;}
+    .service-num{display:block;}
+    .gallery-card{width:300px;}
+    .about-grid{grid-template-columns:.9fr 1.1fr;gap:64px;}
+    .about-text p.lede{font-size:18px;}
+    .badges{grid-template-columns:1fr;}
+    .loc-grid{grid-template-columns:1fr 1.1fr;gap:36px;}
+    .map-frame{height:100%;min-height:420px;}
+    .footer-top{flex-direction:row;align-items:flex-start;justify-content:space-between;}
+    .footer-cols{grid-template-columns:repeat(3,auto);gap:70px;}
+    .footer-bottom{flex-direction:row;justify-content:space-between;}
+  }
+html{overflow-x:clip}
+.map-frame{filter:none !important}</style>
+<style id="eleva-demo-css">
+:root{--demo-h:56px}
+body{padding-bottom:var(--demo-h)}
+.eleva-demo{position:fixed;left:0;right:0;bottom:0;z-index:9000;min-height:var(--demo-h);padding:.55rem max(14px,env(safe-area-inset-right)) calc(.55rem + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:.8rem;background:#0b1324;border-top:1px solid rgba(255,255,255,.14);color:#b7c1d9;font:500 13px/1.35 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .25s ease}
+.eleva-demo.pulse{background:#16305c}
+.eleva-demo .tx{display:flex;align-items:center;gap:.55rem;min-width:0}
+.eleva-demo .tx b{color:#fff;font-weight:600}
+.eleva-demo .dot{width:8px;height:8px;border-radius:50%;background:#6fd8ff;flex:none}
+.eleva-demo .short{display:none}
+.eleva-demo a.back{flex:none;display:inline-flex;align-items:center;gap:.4rem;min-height:40px;padding:.5rem 1rem;border-radius:100px;background:linear-gradient(135deg,#2e7cf6,#6fd8ff);color:#04121f;font-weight:600;text-decoration:none;font-size:13px}
+.eleva-demo a.back:hover{filter:none;transform:translateY(-1px)}
+.eleva-demo a.back:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.eleva-demo-toast{position:fixed;left:50%;bottom:calc(var(--demo-h) + 14px + env(safe-area-inset-bottom));transform:translate(-50%,8px);z-index:9001;width:min(92vw,440px);padding:.85rem 1rem;border-radius:12px;background:#111d36;border:1px solid rgba(111,216,255,.4);color:#fff;font:500 14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;text-align:center}
+.eleva-demo-toast.show{opacity:1;transform:translate(-50%,0)}
+.wa-float,.fab,.floating-whatsapp,.whatsapp-float{bottom:calc(var(--demo-h) + 18px + env(safe-area-inset-bottom)) !important}
+@media (max-width:560px){:root{--demo-h:60px}.eleva-demo .long{display:none}.eleva-demo .short{display:inline}.eleva-demo{font-size:12.5px}}
+@media (prefers-reduced-motion:reduce){.eleva-demo,.eleva-demo-toast{transition:none}}
+.map-placeholder{color:#2b2b2b !important;width:100%;height:100%;min-height:300px;display:flex;align-items:center;justify-content:center;text-align:center;padding:1.5rem;border:1px dashed rgba(128,128,128,.55);border-radius:inherit;background:rgba(128,128,128,.10);color:inherit;font:500 15px/1.5 Inter,system-ui,sans-serif;opacity:.9}.map-placeholder small{display:block;margin-top:.3rem;font-size:13px;opacity:.8}
+</style>
+</head>
+<body>
+
+<svg class="svg-defs" aria-hidden="true">
+  <defs>
+    <linearGradient id="brandGrad" x1="0%" y1="0%" x2="30%" y2="100%">
+      <stop offset="0%" stop-color="#0E2E8F"/>
+      <stop offset="50%" stop-color="#1240B8"/>
+      <stop offset="100%" stop-color="#49D3DB"/>
+    </linearGradient>
+    <symbol id="swooshMark" viewBox="0 0 34 46">
+      <path d="M11 2 C 25 12, 17 24, 12 34 C 9 40, 10 43, 11 44" fill="none" stroke="url(#brandGrad)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M16 4 C 27 14, 19 25, 15 33" fill="none" stroke="url(#brandGrad)" stroke-width="1.3" stroke-linecap="round" opacity=".55"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header" id="siteHeader">
+  <div class="wrap">
+    <a href="#inicio" class="brand" aria-label="Valmir Borges Salão de Beleza & Estética — início">
+      <img src="img/valmir-borges-324879e0.webp" alt="">
+      <span>Valmir Borges<small>Beleza · Estética & Bem-Estar</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#localizacao">Localização</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-primary" href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração">Agendar</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileNav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= MOBILE NAV ================= -->
+<nav class="mobile-nav" id="mobileNav" aria-label="Menu mobile">
+  <a href="#servicos">Serviços</a>
+  <a href="#galeria">Galeria</a>
+  <a href="#sobre">Sobre</a>
+  <a href="#localizacao">Localização</a>
+  <a class="btn btn-primary" href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração">Agendar pelo WhatsApp</a>
+  <div class="mn-contact">Centro, Nilópolis, RJ<br>@seunegocio</div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="inicio">
+  <div class="hero-inner">
+    <div class="eyebrow"><span class="rule"></span>Beleza · Estética & Bem-Estar</div>
+    <h1>Onde cada detalhe é pensado <em>para você.</em></h1>
+    <p>Corte, coloração, penteados, manicure, pedicure e podologia em um espaço acolhedor no coração de Nilópolis — desde 2007.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração">Agendar no WhatsApp</a>
+      <a class="btn btn-ghost-light" href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração">Ver no Instagram</a>
+    </div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true"><span></span></div>
+</section>
+
+<!-- ================= BRAND STRIP ================= -->
+<div class="brand-strip">
+  <div class="wrap">
+    <div class="swoosh-row" aria-hidden="true">
+      <span class="line"></span>
+      <svg class="swoosh"><use href="#swooshMark"/></svg>
+      <span class="line"></span>
+    </div>
+    <p><strong>Desde 2007</strong> elevando a autoestima no Centro de Nilópolis, RJ.</p>
+  </div>
+</div>
+
+<!-- ================= SERVIÇOS ================= -->
+<section class="services" id="servicos">
+  <div class="wrap">
+    <div class="services-grid">
+      <div class="section-head reveal">
+        <div class="eyebrow"><span class="rule"></span>Serviços</div>
+        <h2>Um ritual completo de <em>beleza e cuidado.</em></h2>
+        <p>Cada atendimento é conduzido com atenção aos detalhes, do primeiro corte ao último retoque.</p>
+      </div>
+
+      <ul class="service-list reveal">
+        <li class="service-item">
+          <span class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><circle cx="15" cy="35" r="5"/><circle cx="31" cy="35" r="5"/><line x1="18.3" y1="32" x2="40" y2="9"/><line x1="27.7" y1="32" x2="8" y2="9"/><line x1="18.3" y1="32" x2="27.7" y2="32"/></svg>
+          </span>
+          <div>
+            <h3>Corte de Cabelo</h3>
+            <p>Cortes sob medida, do clássico ao contemporâneo, valorizando o seu formato de rosto e estilo.</p>
+          </div>
+          <span class="service-num">01</span>
+        </li>
+        <li class="service-item">
+          <span class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><rect x="16" y="19" width="14" height="20" rx="4"/><rect x="20" y="11" width="6" height="9" rx="1.5"/><path d="M37 9 L38.6 13.4 L43 15 L38.6 16.6 L37 21 L35.4 16.6 L31 15 L35.4 13.4 Z" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <div>
+            <h3>Manicure</h3>
+            <p>Esmaltação impecável, alongamento e nail art personalizada para cada ocasião.</p>
+          </div>
+          <span class="service-num">02</span>
+        </li>
+        <li class="service-item">
+          <span class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><ellipse cx="24" cy="30" rx="9" ry="13"/><circle cx="14" cy="15" r="2" fill="currentColor" stroke="none"/><circle cx="19" cy="10" r="2.2" fill="currentColor" stroke="none"/><circle cx="25" cy="8" r="2.4" fill="currentColor" stroke="none"/><circle cx="31" cy="10" r="2.2" fill="currentColor" stroke="none"/><circle cx="35" cy="15" r="2" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <div>
+            <h3>Pedicure</h3>
+            <p>Cuidado completo para pés saudáveis, com atenção especial a conforto e bem-estar.</p>
+          </div>
+          <span class="service-num">03</span>
+        </li>
+        <li class="service-item">
+          <span class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><rect x="6" y="17" width="21" height="11" rx="5.5"/><rect x="14" y="26" width="8" height="17" rx="4" transform="rotate(14 14 26)"/><line x1="29" y1="19" x2="40" y2="15"/><line x1="29" y1="22.5" x2="41" y2="22.5"/><line x1="29" y1="26" x2="40" y2="30"/></svg>
+          </span>
+          <div>
+            <h3>Penteados</h3>
+            <p>Escovas, tranças e finalizações para o dia a dia, eventos e ocasiões especiais.</p>
+          </div>
+          <span class="service-num">04</span>
+        </li>
+        <li class="service-item">
+          <span class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><ellipse cx="19" cy="29" rx="8" ry="12"/><circle cx="10" cy="16" r="1.8" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="21" cy="10" r="2.1" fill="currentColor" stroke="none"/><circle cx="27" cy="13" r="1.8" fill="currentColor" stroke="none"/><line x1="37" y1="14" x2="37" y2="24"/><line x1="32" y1="19" x2="42" y2="19"/></svg>
+          </span>
+          <div>
+            <h3>Podologia</h3>
+            <p>Tratamento técnico e especializado para a saúde e a aparência dos seus pés.</p>
+          </div>
+          <span class="service-num">05</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALERIA ================= -->
+<section class="gallery" id="galeria">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="rule"></span>Galeria</div>
+      <h2>Transformações <em>assinadas por nós.</em></h2>
+      <div class="gallery-hint" aria-hidden="true">
+        Arraste para o lado
+        <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="gallery-track reveal">
+    <figure class="gallery-card">
+      <div class="frame"><img src="img/valmir-borges-a3aca066.webp" alt="Coloração ruiva vibrante com pontas em cachos, vista de costas" loading="lazy"></div>
+      <figcaption>Ruivo Vibrante <small>Cabelo</small></figcaption>
+    </figure>
+    <figure class="gallery-card">
+      <div class="frame"><img src="img/valmir-borges-66095eac.webp" alt="Balayage acinzentado em cabelo longo ondulado" loading="lazy"></div>
+      <figcaption>Balayage Acinzentado <small>Cabelo</small></figcaption>
+    </figure>
+    <figure class="gallery-card">
+      <div class="frame"><img src="img/valmir-borges-75061a79.webp" alt="Corte bob clássico, vista lateral" loading="lazy"></div>
+      <figcaption>Bob Clássico <small>Corte</small></figcaption>
+    </figure>
+    <figure class="gallery-card">
+      <div class="frame"><img src="img/valmir-borges-a19ef04f.webp" alt="Unhas em esmaltação cromada rosa, formato amêndoa" loading="lazy"></div>
+      <figcaption>Nail Art Cromada <small>Manicure</small></figcaption>
+    </figure>
+    <figure class="gallery-card">
+      <div class="frame"><img src="img/valmir-borges-94498dde.webp" alt="Unhas com francesinha branca degradê" loading="lazy"></div>
+      <figcaption>Francesinha Personalizada <small>Manicure</small></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= SOBRE ================= -->
+<section class="about" id="sobre">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-media reveal">
+        <img src="img/valmir-borges-66095eac.webp" alt="Cliente com balayage acinzentado finalizado no salão" loading="lazy" decoding="async">
+        <span class="tag">Studio Elegance</span>
+      </div>
+      <div class="about-text reveal">
+        <div class="eyebrow"><span class="rule"></span>Sobre o salão</div>
+        <h2 style="margin-bottom:18px;">Mais que um salão, <em>uma experiência.</em></h2>
+        <p class="lede">Desde 2007, o Valmir Borges Salão de Beleza & Estética recebe clientes no Centro de Nilópolis com um atendimento cuidadoso, técnico e personalizado.</p>
+        <p>Aqui, cada serviço — do corte à podologia — é conduzido com atenção aos detalhes, em um ambiente pensado para o seu conforto do início ao fim.</p>
+
+        <div class="badges">
+          <div class="badge">
+            <span class="ic"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.3L20 9l-4.3 3.7L17 19l-5-3.4L7 19l1.3-6.3L4 9l5.8-.7z"/></svg></span>
+            <div><strong>Quase 20 anos de experiência</strong><span>Tradição e técnica reconhecidas na Baixada Fluminense.</span></div>
+          </div>
+          <div class="badge">
+            <span class="ic"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9l8-6 8 6v12M4 21h16M9 21v-7h6v7"/></svg></span>
+            <div><strong>Ambiente exclusivo e acolhedor</strong><span>Um espaço planejado para o seu bem-estar.</span></div>
+          </div>
+          <div class="badge">
+            <span class="ic"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-4 3.1-6.5 7-6.5s7 2.5 7 6.5"/></svg></span>
+            <div><strong>Atendimento personalizado</strong><span>Cada cliente é ouvido antes de qualquer serviço.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LOCALIZAÇÃO ================= -->
+<section class="location" id="localizacao">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="rule"></span>Localização</div>
+      <h2>Nos visite em <em>Nilópolis.</em></h2>
+    </div>
+
+    <div class="loc-grid">
+      <div class="loc-card reveal">
+        <div class="loc-row">
+          <span class="ic"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.6 7-11.5A7 7 0 0 0 5 9.5C5 14.4 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg></span>
+          <div><strong>Endereço</strong><span>Centro, Nilópolis, RJ</span></div>
+        </div>
+        <div class="loc-row">
+          <span class="ic"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5c0 9 7 16 16 16l3-4-6-2-2 2c-2.5-1-5-3.5-6-6l2-2-2-6-4 1z"/></svg></span>
+          <div><strong>WhatsApp</strong><a href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração">(21) 90000-0000</a></div>
+        </div>
+        <div class="loc-row">
+          <span class="ic"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg></span>
+          <div><strong>Instagram</strong><a href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração">@seunegocio</a></div>
+        </div>
+        <a class="btn btn-primary" href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração">Como chegar</a>
+      </div>
+
+      <div class="map-frame reveal">
+        <div class="map-placeholder" role="img" aria-label="Mapa ilustrativo"><span>Mapa ilustrativo<small>Centro, Nilópolis, RJ</small></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="img/valmir-borges-324879e0.webp" alt="">
+        <div><p>Valmir Borges</p><small>Beleza · Estética & Bem-Estar</small></div>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <h4>Navegação</h4>
+          <a href="#servicos">Serviços</a>
+          <a href="#galeria">Galeria</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#localizacao">Localização</a>
+        </div>
+        <div>
+          <h4>Contato</h4>
+          <a href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração">WhatsApp</a>
+          <a href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração">Instagram</a>
+        </div>
+        <div>
+          <h4>Endereço</h4>
+          <span>Centro, Nilópolis — RJ</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Valmir Borges Salão de Beleza & Estética. Todos os direitos reservados.</span>
+      <span>Nilópolis, Rio de Janeiro</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= WHATSAPP FLOAT ================= -->
+<a class="whatsapp-float" href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração" aria-label="Agendar pelo WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3C9.4 3 4 8.4 4 15.02c0 2.36.66 4.56 1.8 6.44L4 29l7.73-1.75a12 12 0 0 0 4.3.78C22.6 28.03 28 22.63 28 16.01 28 9.4 22.63 3 16.02 3zm7.06 17.06c-.3.85-1.5 1.6-2.5 1.8-.68.14-1.55.25-4.53-.97-3.8-1.57-6.25-5.42-6.44-5.67-.19-.25-1.53-2.03-1.53-3.87 0-1.84.96-2.75 1.32-3.13.3-.32.7-.4.94-.4.24 0 .47.01.68.02.22.01.51-.08.8.62.3.72 1.02 2.5 1.11 2.68.09.19.15.4.03.65-.12.24-.18.4-.36.62-.18.21-.38.47-.54.63-.18.18-.37.37-.16.73.21.36.94 1.55 2.02 2.51 1.39 1.24 2.56 1.63 2.92 1.81.36.18.57.15.78-.09.21-.24.9-1.05 1.14-1.41.24-.36.48-.3.8-.18.33.12 2.09.99 2.45 1.17.36.18.6.27.68.42.09.16.09.9-.21 1.75z" fill="#fff"/></svg>
+</a>
+
+<script>
+  // header background on scroll
+  const header = document.getElementById('siteHeader');
+  const onScroll = () => {
+    if (window.scrollY > 30) header.classList.add('is-scrolled');
+    else header.classList.remove('is-scrolled');
+  };
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const mobileNav = document.getElementById('mobileNav');
+  const toggleNav = (open) => {
+    const isOpen = open !== undefined ? open : !mobileNav.classList.contains('is-open');
+    mobileNav.classList.toggle('is-open', isOpen);
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  };
+  navToggle.addEventListener('click', () => toggleNav());
+  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleNav(false)));
+
+  // scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.15, rootMargin:'0px 0px -40px 0px'});
+    reveals.forEach(el => io.observe(el));
+  } else {
+    reveals.forEach(el => el.classList.add('is-visible'));
+  }
+</script>
+<div class="eleva-demo" id="demo-aviso" role="region" aria-label="Aviso de demonstração">
+  <p class="tx" style="margin:0"><span class="dot" aria-hidden="true"></span><span><b>Site de demonstração</b><span class="long"> criado pela Eleva Web.</span></span></p>
+  <a class="back" href="../index.html">&larr; Voltar à Eleva Web</a>
+</div>
+<div class="eleva-demo-toast" id="demo-toast" role="status" aria-live="polite">Este é um site de demonstração criado pela Eleva Web.</div>
+<script>
+(function(){var bar=document.getElementById('demo-aviso'),t=document.getElementById('demo-toast'),tm;
+document.addEventListener('click',function(e){var a=e.target.closest('[data-demo-contact]');if(!a)return;e.preventDefault();
+t.classList.add('show');bar.classList.add('pulse');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('show');bar.classList.remove('pulse');},4500);});})();
+</script>
+</body>
+</html>

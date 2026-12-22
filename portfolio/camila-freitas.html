@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Studio Camila Freitas | Salão de beleza em Nova Iguaçu, RJ</title>
+<meta name="description" content="Alisamento sem formol, mega hair, coloração, corte e sobrancelhas no Centro de Nova Iguaçu. Camila Freitas é formada pela L’Oréal Professionnel Paris. Agende pelo WhatsApp.">
+<meta name="theme-color" content="#1d1611">
+<meta property="og:title" content="Studio Camila Freitas | Nova Iguaçu, RJ">
+<meta property="og:description" content="Excelência que transforma beleza em autoestima. Agende seu horário pelo WhatsApp.">
+<meta property="og:locale" content="pt_BR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== Tokens (identidade: taupe do estúdio + cobre/rosé do cartaz) ===== */
+:root{
+  --ink:#1d1611;
+  --taupe:#2f2620;
+  --taupe-2:#3a2e26;
+  --line:rgba(226,190,170,.24);
+  --copper:#b6745e;
+  --rose:#c9a08c;
+  --rose-light:#ecd5c7;
+  --blush:#f4e7df;
+  --blush-ink:#2b1d16;
+  --text:#f4e9e2;
+  --muted:#cdb9ab;
+  --grad:linear-gradient(135deg,#e6bfa9 0%,#c98f76 50%,#aa674f 100%);
+  --serif:"Cormorant Garamond","Cormorant","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --script:"Allura","Snell Roundhand","Apple Chancery","Brush Script MT",cursive;
+  --sans:"Jost","Avenir Next","Avenir","Helvetica Neue",Arial,sans-serif;
+  color-scheme:dark;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+/* A marca é escura por identidade; nos modos claro e escuro do visualizador ela permanece a mesma. */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--ink:#1d1611;--taupe:#2f2620;--taupe-2:#3a2e26;--text:#f4e9e2;--muted:#cdb9ab}
+}
+:root[data-theme="dark"]{--ink:#1d1611;--taupe:#2f2620;--taupe-2:#3a2e26;--text:#f4e9e2;--muted:#cdb9ab}
+html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%}
+html.lock{overflow:hidden}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
+body{margin:0;background:var(--ink);color:var(--text);font-family:var(--sans);font-weight:300;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p,figure{margin:0}
+:focus-visible{outline:2px solid var(--rose-light);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--blush);color:var(--blush-ink);padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:500}
+.skip:focus{top:calc(10px + env(safe-area-inset-top,0px))}
+.wrap{width:min(100% - 40px,1120px);margin-inline:auto}
+.sec{padding-block:clamp(72px,11vw,128px)}
+.ico{width:20px;height:20px;flex:none}
+
+/* ===== Botões ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;border:1px solid transparent;font:500 16px/1 var(--sans);letter-spacing:.02em;text-decoration:none;cursor:pointer;transition:transform .2s ease,filter .2s ease,background-color .2s ease,border-color .2s ease}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--grad);color:#1f120a;box-shadow:0 8px 28px rgba(182,116,94,.28)}
+.btn-primary:hover{filter:brightness(1.06)}
+.btn-ghost{border-color:rgba(236,213,199,.5);color:var(--rose-light);background:transparent}
+.btn-ghost:hover{background:rgba(236,213,199,.08)}
+.btn-dark{background:var(--blush-ink);color:var(--blush)}
+.btn-dark:hover{filter:brightness(1.25)}
+.btn-line-dark{border-color:rgba(43,29,22,.45);color:var(--blush-ink);background:transparent}
+.btn-line-dark:hover{background:rgba(43,29,22,.06)}
+.btn-sm{min-height:42px;padding:0 20px;font-size:14.5px}
+
+/* ===== Cabeçalho ===== */
+.bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px 20px;transition:background-color .3s ease,box-shadow .3s ease}
+.bar.is-solid{background:rgba(29,22,17,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.bar-brand{display:flex;align-items:baseline;gap:8px;text-decoration:none;white-space:nowrap}
+.bar-name{font-family:var(--serif);font-weight:400;font-size:17px;letter-spacing:.2em;text-transform:uppercase;color:#fff}
+.bar-script{font-family:var(--script);font-size:27px;line-height:1;color:var(--rose)}
+.bar-actions{display:flex;align-items:center;gap:6px}
+.burger{width:46px;height:46px;border-radius:50%;border:0;background:transparent;color:var(--text);display:grid;place-items:center;cursor:pointer}
+.burger span{display:block;width:22px;height:1.5px;background:currentColor;position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:22px;height:1.5px;background:currentColor}
+.burger span::before{top:-7px}
+.burger span::after{top:7px}
+
+/* ===== Menu em tela cheia ===== */
+.menu{position:fixed;inset:0;z-index:60;background:#1d1611;display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top,0px)) 24px calc(28px + env(safe-area-inset-bottom,0px));opacity:0;transition:opacity .28s ease}
+.menu.is-open{opacity:1}
+.menu-top{display:flex;justify-content:flex-end}
+.menu-close{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--text);font-size:0;cursor:pointer;position:relative}
+.menu-close::before,.menu-close::after{content:"";position:absolute;left:14px;top:22px;width:18px;height:1.5px;background:currentColor}
+.menu-close::before{transform:rotate(45deg)}
+.menu-close::after{transform:rotate(-45deg)}
+.menu-nav{display:flex;flex-direction:column;margin:auto 0;gap:4px}
+.menu-nav a{font-family:var(--serif);font-weight:300;font-size:clamp(38px,11vw,56px);line-height:1.15;text-decoration:none;color:#fff;padding:6px 0}
+.menu-nav a:hover{color:var(--rose)}
+.menu-foot{display:flex;flex-direction:column;gap:14px}
+
+/* ===== Hero ===== */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--ink)}
+.hero-media{position:absolute;inset:0}
+.hero-media img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 12%;animation:heroIn 1.9s cubic-bezier(.2,.7,.2,1) both}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(24,16,11,.97) 0%,rgba(24,16,11,.9) 30%,rgba(24,16,11,.55) 52%,rgba(24,16,11,.12) 70%,rgba(24,16,11,0) 82%),linear-gradient(to bottom,rgba(24,16,11,.6),rgba(24,16,11,0) 20%)}
+.hero-copy{position:relative;padding-top:130px;padding-bottom:48px}
+.lockup{font-weight:400;line-height:1;white-space:nowrap}
+.lk-studio{display:block;font-family:var(--sans);font-weight:300;font-size:13px;letter-spacing:.78em;text-transform:uppercase;color:var(--rose-light);margin:0 0 6px .3em;animation:fadeIn 1s .35s ease both}
+.lk-camila{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(64px,21vw,160px);letter-spacing:.012em;text-transform:uppercase;color:#fff;animation:camilaIn 1.5s .15s cubic-bezier(.2,.7,.2,1) both}
+.lk-freitas{display:block;font-family:var(--script);font-weight:400;font-size:clamp(58px,17.5vw,136px);color:var(--rose);margin:-.5em 0 0 19%;transform:rotate(-3deg);transform-origin:left center;animation:writeIn 1.5s .85s cubic-bezier(.3,.6,.3,1) both}
+.hero-lead{margin-top:22px;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(23px,5.6vw,31px);line-height:1.25;color:var(--rose-light);animation:fadeIn 1s 1.5s ease both}
+.hero-sub{margin-top:10px;max-width:30rem;color:var(--muted);font-size:16px;animation:fadeIn 1s 1.65s ease both}
+.hero-cta{margin-top:26px;display:flex;flex-direction:column;gap:12px;animation:fadeIn 1s 1.8s ease both}
+@keyframes heroIn{from{opacity:0;transform:scale(1.07)}to{opacity:1;transform:scale(1)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes camilaIn{from{opacity:0;letter-spacing:.07em}to{opacity:1;letter-spacing:.012em}}
+@keyframes writeIn{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -10% -20% -5%)}}
+
+/* ===== Credencial ===== */
+.cred{background:var(--ink);border-block:1px solid var(--line);padding-block:38px}
+.cred-in{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.cred .ico{width:30px;height:30px;color:var(--rose)}
+.cred-title{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(24px,5.6vw,34px);line-height:1.2;color:#fff}
+.cred-sub{color:var(--muted);font-size:15.5px;letter-spacing:.04em}
+
+/* ===== Títulos de seção ===== */
+.sec-head{max-width:36rem;margin-bottom:clamp(34px,5vw,60px)}
+.h2{font-family:var(--serif);font-weight:300;font-size:clamp(42px,8vw,68px);line-height:1.02;color:#fff;margin-bottom:16px}
+.lede{color:var(--muted);max-width:32rem}
+
+/* ===== Serviços ===== */
+.services{background:var(--taupe)}
+.svc-groups{display:grid;gap:46px}
+.svc-group h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:25px;line-height:1.2;color:var(--rose);padding-bottom:12px;border-bottom:1px solid var(--line)}
+.svc{display:flex;align-items:center;gap:18px;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.svc-text{flex:1;min-width:0}
+.svc-name{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(26px,6vw,31px);line-height:1.12;color:#fff}
+.svc-desc{display:block;margin-top:6px;color:var(--muted);font-size:15.5px;line-height:1.5}
+.svc-go{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--rose);color:var(--rose);display:grid;place-items:center;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.svc-go .ico{width:19px;height:19px}
+.svc:hover .svc-go,.svc:active .svc-go{background:var(--grad);border-color:transparent;color:#1f120a}
+.svc-note{margin-top:36px;color:var(--muted);font-size:15.5px}
+
+/* ===== Galeria ===== */
+.work{background:var(--ink);overflow:hidden}
+.work-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.reel-nav{display:none;gap:10px;margin-bottom:clamp(34px,5vw,60px)}
+.reel-btn{width:52px;height:52px;border-radius:50%;border:1px solid var(--rose);background:transparent;color:var(--rose);display:grid;place-items:center;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.reel-btn:hover{background:var(--rose);color:var(--ink)}
+.reel-btn .ico{width:20px;height:20px}
+.reel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(20px,calc((100vw - 1120px)/2)) 6px;scroll-padding-inline:max(20px,calc((100vw - 1120px)/2));scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.reel::-webkit-scrollbar{display:none}
+.shot{flex:0 0 min(74vw,350px);scroll-snap-align:start}
+.shot-btn{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;color:inherit;text-align:left}
+.shot-btn img{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--taupe)}
+.shot figcaption{padding-top:13px;font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.2;color:var(--rose-light)}
+
+/* ===== Lightbox ===== */
+.lb{position:fixed;inset:0;z-index:70;background:#0e0906;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(64px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px));opacity:0;transition:opacity .25s ease}
+.lb.is-open{opacity:1}
+.lb-img{max-width:100%;max-height:calc(100vh - 210px);max-height:calc(100svh - 210px);object-fit:contain}
+.lb-cap{margin-top:14px;font-family:var(--serif);font-style:italic;font-size:22px;color:var(--rose-light);text-align:center}
+.lb-bar{margin-top:14px;display:flex;align-items:center;gap:18px;color:var(--muted);font-size:14.5px}
+.lb-close{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:14px}
+.lb-close.reel-btn{width:46px;height:46px}
+.lb-close::before,.lb-close::after{content:"";position:absolute;left:13px;top:22px;width:18px;height:1.5px;background:currentColor}
+.lb-close::before{transform:rotate(45deg)}
+.lb-close::after{transform:rotate(-45deg)}
+
+/* ===== Sobre ===== */
+.about{background:var(--taupe-2)}
+.about-grid{display:grid;gap:44px}
+.portrait{position:relative;isolation:isolate;width:min(100%,400px);margin-inline:auto}
+.portrait img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 0 0}
+.portrait::after{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--rose);border-radius:999px 999px 0 0;z-index:-1;opacity:.7}
+.about-copy p{max-width:32rem;color:var(--muted)}
+.about-copy p+p{margin-top:16px}
+.about-copy .btn{margin-top:30px}
+.about-copy .cred-line{color:var(--rose-light);font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.3;margin-bottom:18px}
+
+/* ===== Avaliações ===== */
+.reviews{background:var(--blush);color:var(--blush-ink)}
+.reviews-in{max-width:40rem;margin-inline:auto;text-align:center;display:flex;flex-direction:column;align-items:center}
+.reviews .h2{color:var(--blush-ink);margin-bottom:26px}
+.rating{font-family:var(--serif);font-weight:300;font-size:clamp(92px,24vw,136px);line-height:.9;color:var(--blush-ink)}
+.stars{display:flex;gap:6px;margin:18px 0 14px;color:var(--copper)}
+.stars .ico{width:26px;height:26px}
+.reviews p{max-width:28rem;color:#5b4437}
+.reviews-cta{margin-top:30px;display:flex;flex-direction:column;gap:12px;width:100%;max-width:340px}
+
+/* ===== Local ===== */
+.place{background:var(--ink)}
+.place-grid{display:grid;gap:36px}
+.place-img img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 12%}
+.addr{margin-top:22px;font-style:normal;font-size:19px;line-height:1.55;color:var(--text)}
+.addr-sub{color:var(--muted)}
+.place-cta{margin-top:28px;display:flex;flex-direction:column;gap:12px;max-width:340px}
+.place-note{margin-top:22px;color:var(--muted);font-size:15.5px;max-width:26rem}
+.ig-link{display:inline-flex;align-items:center;gap:10px;margin-top:22px;color:var(--rose-light);text-decoration:none;padding:10px 0;min-height:44px}
+.ig-link:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* ===== Rodapé ===== */
+.foot{background:var(--ink);border-top:1px solid var(--line);padding:44px 0 calc(110px + env(safe-area-inset-bottom,0px));text-align:center}
+.foot .bar-brand{justify-content:center;margin-bottom:12px}
+.foot p{color:var(--muted);font-size:14.5px}
+
+/* ===== Botão flutuante ===== */
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;min-height:56px;padding:0 24px;box-shadow:0 12px 32px rgba(0,0,0,.5);opacity:0;transform:translateY(22px);pointer-events:none;transition:opacity .3s ease,transform .3s ease,filter .2s ease}
+.fab.is-on{opacity:1;transform:none;pointer-events:auto}
+
+/* ===== Telas maiores ===== */
+@media (min-width:560px){
+  .hero-cta{flex-direction:row;align-items:center}
+  .reviews-cta{flex-direction:row;max-width:none;justify-content:center}
+  .place-cta{flex-direction:row;max-width:none}
+}
+@media (min-width:900px){
+  .bar{padding-inline:max(28px,calc((100vw - 1120px)/2))}
+  .hero{align-items:center}
+  .hero-media{left:auto;width:58%;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 34%);mask-image:linear-gradient(to right,transparent 0%,#000 34%)}
+  .hero-media img{object-position:50% 10%}
+  .hero-shade{background:linear-gradient(to right,rgba(29,22,17,.75) 0%,rgba(29,22,17,.4) 45%,rgba(29,22,17,0) 62%),linear-gradient(to bottom,rgba(24,16,11,.55),rgba(24,16,11,0) 18%)}
+  .hero-copy{padding-block:140px 80px}
+  .hero-copy>*{max-width:min(600px,52vw)}
+  .svc-groups{grid-template-columns:1fr 1fr;gap:60px 84px}
+  .reel-nav{display:flex}
+  .shot{flex-basis:340px}
+  .about-grid{grid-template-columns:.85fr 1fr;align-items:center;gap:96px}
+  .place-grid{grid-template-columns:1.05fr 1fr;align-items:center;gap:80px}
+  .fab{right:28px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+<style id="eleva-demo-css">
+:root{--demo-h:56px}
+body{padding-bottom:var(--demo-h)}
+.eleva-demo{position:fixed;left:0;right:0;bottom:0;z-index:9000;min-height:var(--demo-h);padding:.55rem max(14px,env(safe-area-inset-right)) calc(.55rem + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:.8rem;background:#0b1324;border-top:1px solid rgba(255,255,255,.14);color:#b7c1d9;font:500 13px/1.35 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .25s ease}
+.eleva-demo.pulse{background:#16305c}
+.eleva-demo .tx{display:flex;align-items:center;gap:.55rem;min-width:0}
+.eleva-demo .tx b{color:#fff;font-weight:600}
+.eleva-demo .dot{width:8px;height:8px;border-radius:50%;background:#6fd8ff;flex:none}
+.eleva-demo .short{display:none}
+.eleva-demo a.back{flex:none;display:inline-flex;align-items:center;gap:.4rem;min-height:40px;padding:.5rem 1rem;border-radius:100px;background:linear-gradient(135deg,#2e7cf6,#6fd8ff);color:#04121f;font-weight:600;text-decoration:none;font-size:13px}
+.eleva-demo a.back:hover{filter:none;transform:translateY(-1px)}
+.eleva-demo a.back:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.eleva-demo-toast{position:fixed;left:50%;bottom:calc(var(--demo-h) + 14px + env(safe-area-inset-bottom));transform:translate(-50%,8px);z-index:9001;width:min(92vw,440px);padding:.85rem 1rem;border-radius:12px;background:#111d36;border:1px solid rgba(111,216,255,.4);color:#fff;font:500 14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;text-align:center}
+.eleva-demo-toast.show{opacity:1;transform:translate(-50%,0)}
+.wa-float,.fab,.floating-whatsapp,.whatsapp-float{bottom:calc(var(--demo-h) + 18px + env(safe-area-inset-bottom)) !important}
+@media (max-width:560px){:root{--demo-h:60px}.eleva-demo .long{display:none}.eleva-demo .short{display:inline}.eleva-demo{font-size:12.5px}}
+@media (prefers-reduced-motion:reduce){.eleva-demo,.eleva-demo-toast{transition:none}}
+.map-placeholder{width:100%;height:100%;min-height:300px;display:flex;align-items:center;justify-content:center;text-align:center;padding:1.5rem;border:1px dashed rgba(128,128,128,.55);border-radius:inherit;background:rgba(128,128,128,.10);color:inherit;font:500 15px/1.5 Inter,system-ui,sans-serif;opacity:.9}.map-placeholder small{display:block;margin-top:.3rem;font-size:13px;opacity:.8}
+</style>
+</head>
+<body>
+<a class="skip" href="#servicos">Ir para os serviços</a>
+
+<header class="bar" id="bar">
+  <a class="bar-brand" href="#inicio" aria-label="Studio Camila Freitas, voltar ao início">
+    <span class="bar-name">Camila</span><span class="bar-script">Freitas</span>
+  </a>
+  <div class="bar-actions">
+    <a class="btn btn-primary btn-sm" href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração">Agendar</a>
+    <button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="menu-top"><button class="menu-close" id="menu-close" type="button" aria-label="Fechar menu">Fechar</button></div>
+  <nav class="menu-nav" aria-label="Seções do site">
+    <a href="#servicos">Serviços</a>
+    <a href="#trabalhos">Trabalhos</a>
+    <a href="#sobre">Sobre a Camila</a>
+    <a href="#avaliacoes">Avaliações</a>
+    <a href="#localizacao">Como chegar</a>
+  </nav>
+  <div class="menu-foot">
+    <a class="btn btn-primary" href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração">
+      <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      Agendar pelo WhatsApp
+    </a>
+  </div>
+</div>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="inicio">
+    <div class="hero-media">
+      <img src="img/camila-freitas-e0c35684.webp" width="650" height="1460" fetchpriority="high" alt="Camila Freitas sorrindo, de blazer rosé, ao lado de uma luminária de cobre no estúdio">
+    </div>
+    <div class="hero-shade"></div>
+    <div class="wrap hero-copy">
+      <h1 class="lockup">
+        <span class="lk-studio">Studio</span>
+        <span class="lk-camila">Camila</span>
+        <span class="lk-freitas">Freitas</span>
+      </h1>
+      <p class="hero-lead">Excelência que transforma beleza em autoestima.</p>
+      <p class="hero-sub">Alisamento sem formol, mega hair, coloração e corte no Centro de Nova Iguaçu, RJ.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" id="hero-cta" href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração">
+          <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Agendar meu horário
+        </a>
+        <a class="btn btn-ghost" href="#servicos">Ver serviços</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CREDENCIAL ============ -->
+  <section class="cred" aria-label="Formação">
+    <div class="wrap cred-in">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11.5v4.5c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5"/><path d="M22 9v6"/></svg>
+      <p class="cred-title">Formada pela L’Oréal Professionnel Paris</p>
+      <p class="cred-sub">Conhecimento, técnica e excelência</p>
+    </div>
+  </section>
+
+  <!-- ============ SERVIÇOS ============ -->
+  <section class="sec services" id="servicos">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2">Serviços</h2>
+        <p class="lede">Toque no serviço que você quer e a conversa já abre no WhatsApp, com a mensagem pronta.</p>
+      </div>
+      <div class="svc-groups">
+        <div class="svc-group">
+          <h3>Alisamento e tratamento</h3>
+          <a class="svc" href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração" aria-label="Agendar Alisamento sem formol pelo WhatsApp">
+            <span class="svc-text"><span class="svc-name">Alisamento sem formol</span><span class="svc-desc">Lisos naturais, saudáveis e duradouros.</span></span>
+            <span class="svc-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
+          </a>
+          <a class="svc" href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração" aria-label="Agendar Botox redutor de volume pelo WhatsApp">
+            <span class="svc-text"><span class="svc-name">Botox redutor de volume</span><span class="svc-desc">Redução de volume, controle do frizz e cabelos mais alinhados.</span></span>
+            <span class="svc-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
+          </a>
+        </div>
+        <div class="svc-group">
+          <h3>Cor e corte</h3>
+          <a class="svc" href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração" aria-label="Agendar Coloração pelo WhatsApp">
+            <span class="svc-text"><span class="svc-name">Coloração</span><span class="svc-desc">Cores vibrantes com tratamento e proteção.</span></span>
+            <span class="svc-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
+          </a>
+          <a class="svc" href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração" aria-label="Agendar Corte de cabelo pelo WhatsApp">
+            <span class="svc-text"><span class="svc-name">Corte de cabelo</span><span class="svc-desc">Cortes modernos e personalizados.</span></span>
+            <span class="svc-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
+          </a>
+        </div>
+        <div class="svc-group">
+          <h3>Mega hair</h3>
+          <a class="svc" href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração" aria-label="Agendar Mega hair fita pelo WhatsApp">
+            <span class="svc-text"><span class="svc-name">Mega hair fita</span><span class="svc-desc">Alongamento leve, natural e confortável.</span></span>
+            <span class="svc-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
+          </a>
+          <a class="svc" href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração" aria-label="Agendar Mega hair cápsulas de queratina pelo WhatsApp">
+            <span class="svc-text"><span class="svc-name">Mega hair cápsulas de queratina</span><span class="svc-desc">Volume, comprimento e movimento com durabilidade.</span></span>
+            <span class="svc-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
+          </a>
+        </div>
+        <div class="svc-group">
+          <h3>Sobrancelhas</h3>
+          <a class="svc" href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração" aria-label="Agendar Sobrancelha simples pelo WhatsApp">
+            <span class="svc-text"><span class="svc-name">Sobrancelha simples</span><span class="svc-desc">Acabamento natural e harmonioso.</span></span>
+            <span class="svc-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
+          </a>
+          <a class="svc" href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração" aria-label="Agendar Sobrancelha de hena pelo WhatsApp">
+            <span class="svc-text"><span class="svc-name">Sobrancelha de hena</span><span class="svc-desc">Mais definição e preenchimento com efeito natural.</span></span>
+            <span class="svc-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
+          </a>
+        </div>
+      </div>
+      <p class="svc-note">Para valores e horários disponíveis, é só chamar no WhatsApp.</p>
+    </div>
+  </section>
+
+  <!-- ============ TRABALHOS ============ -->
+  <section class="sec work" id="trabalhos">
+    <div class="wrap work-head">
+      <div class="sec-head" style="margin-bottom:0">
+        <h2 class="h2">Trabalhos</h2>
+        <p class="lede">Resultados reais, feitos no estúdio. Toque numa foto para ampliar.</p>
+      </div>
+      <div class="reel-nav" aria-hidden="true">
+        <button class="reel-btn" type="button" id="reel-prev" tabindex="-1"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="reel-btn" type="button" id="reel-next" tabindex="-1"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div style="height:clamp(34px,5vw,60px)"></div>
+    <div class="reel" id="reel" role="region" aria-label="Galeria de trabalhos" tabindex="0">
+      <figure class="shot"><button class="shot-btn" type="button" data-cap="Liso acobreado" aria-label="Ampliar foto: Liso acobreado"><img src="img/camila-freitas-148d25bd.webp" width="900" height="1200" loading="lazy" alt="Cabelo longo, liso e brilhante, em tom castanho acobreado, visto de perfil"></button><figcaption>Liso acobreado</figcaption></figure>
+      <figure class="shot"><button class="shot-btn" type="button" data-cap="Chanel com franja" aria-label="Ampliar foto: Chanel com franja"><img src="img/camila-freitas-7f76863d.webp" width="900" height="1200" loading="lazy" alt="Corte chanel preto com franja reta e fios lisos e brilhantes"></button><figcaption>Chanel com franja</figcaption></figure>
+      <figure class="shot"><button class="shot-btn" type="button" data-cap="Liso escuro e espelhado" aria-label="Ampliar foto: Liso escuro e espelhado"><img src="img/camila-freitas-0af9ab25.webp" width="900" height="1200" loading="lazy" alt="Costas de cabelo longo, liso, escuro e com brilho espelhado"></button><figcaption>Liso escuro e espelhado</figcaption></figure>
+      <figure class="shot"><button class="shot-btn" type="button" data-cap="Reflexos acobreados" aria-label="Ampliar foto: Reflexos acobreados"><img src="img/camila-freitas-44da2a1b.webp" width="900" height="1200" loading="lazy" alt="Costas de cabelo longo e liso com reflexos acobreados e muito brilho"></button><figcaption>Reflexos acobreados</figcaption></figure>
+      <figure class="shot"><button class="shot-btn" type="button" data-cap="Liso com pontas modeladas" aria-label="Ampliar foto: Liso com pontas modeladas"><img src="img/camila-freitas-f3dca650.webp" width="900" height="1200" loading="lazy" alt="Costas de cabelo longo, liso no comprimento e com as pontas modeladas em cachos"></button><figcaption>Liso com pontas modeladas</figcaption></figure>
+      <figure class="shot"><button class="shot-btn" type="button" data-cap="Long bob com franja lateral" aria-label="Ampliar foto: Long bob com franja lateral"><img src="img/camila-freitas-af5f9916.webp" width="900" height="1200" loading="lazy" alt="Long bob preto liso com franja lateral, visto de perfil"></button><figcaption>Long bob com franja lateral</figcaption></figure>
+      <figure class="shot"><button class="shot-btn" type="button" data-cap="Chanel de corte reto" aria-label="Ampliar foto: Chanel de corte reto"><img src="img/camila-freitas-f466020a.webp" width="900" height="1200" loading="lazy" alt="Costas de um chanel preto, liso, com pontas retas e brilho intenso"></button><figcaption>Chanel de corte reto</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ============ SOBRE ============ -->
+  <section class="sec about" id="sobre">
+    <div class="wrap about-grid">
+      <div class="portrait">
+        <img src="img/camila-freitas-45a9cbc4.webp" width="828" height="1100" loading="lazy" alt="Retrato de Camila Freitas com cabelo ondulado e brincos de gota">
+      </div>
+      <div class="about-copy">
+        <h2 class="h2">Camila Freitas</h2>
+        <p class="cred-line">Formada pela L’Oréal Professionnel Paris.</p>
+        <p>Camila atende no Centro de Nova Iguaçu com foco em alisamento, mega hair e cabelos crespos.</p>
+        <p>No estúdio você encontra alisamentos sem formol, mega hair de fita e de cápsulas de queratina, coloração, corte e sobrancelhas, tudo com conhecimento, técnica e excelência.</p>
+        <a class="btn btn-primary" href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração">
+          <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Falar com a Camila
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AVALIAÇÕES ============ -->
+  <section class="sec reviews" id="avaliacoes">
+    <div class="wrap reviews-in">
+      <h2 class="h2">Avaliações</h2>
+      <p class="rating" aria-label="Avaliações das clientes" style="font-size:clamp(1.6rem,5vw,2.4rem)">Avaliações</p>
+      <p>Aqui aparecem a nota e os comentários das clientes, direto do Google.</p>
+      <div class="reviews-cta">
+        <a class="btn btn-dark" href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração">Ler avaliações no Google</a>
+        <a class="btn btn-line-dark" href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração">Deixar minha avaliação</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LOCALIZAÇÃO ============ -->
+  <section class="sec place" id="localizacao">
+    <div class="wrap place-grid">
+      <div class="place-img">
+        <img src="img/camila-freitas-c0bad292.webp" width="880" height="990" loading="lazy" alt="Camila Freitas em pé no estúdio, ao lado da bancada e das cadeiras">
+      </div>
+      <div>
+        <h2 class="h2">Como chegar</h2>
+        <address class="addr">
+          Centro, Nova Iguaçu, RJ
+        </address>
+        <div class="place-cta">
+          <a class="btn btn-primary" href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0113 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+            Abrir no Google Maps
+          </a>
+          <a class="btn btn-ghost" href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração">
+            <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            WhatsApp
+          </a>
+        </div>
+        <p class="place-note">Confira os horários disponíveis direto no WhatsApp.</p>
+        <a class="ig-link" href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8" fill="currentColor"/></svg>
+          @seunegocio
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="bar-brand" href="#inicio" aria-label="Voltar ao início">
+      <span class="bar-name">Camila</span><span class="bar-script">Freitas</span>
+    </a>
+    <p>Studio Camila Freitas. Nova Iguaçu, Rio de Janeiro.</p>
+  </div>
+</footer>
+
+<a class="btn btn-primary fab" id="fab" href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração" aria-label="Agendar pelo WhatsApp">
+  <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  Agendar
+</a>
+
+<!-- Lightbox -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+  <button class="reel-btn lb-close" id="lb-close" type="button" aria-label="Fechar foto"></button>
+  <img class="lb-img" id="lb-img" alt="">
+  <p class="lb-cap" id="lb-cap"></p>
+  <div class="lb-bar">
+    <button class="reel-btn" id="lb-prev" type="button" aria-label="Foto anterior"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span id="lb-count" aria-live="polite"></span>
+    <button class="reel-btn" id="lb-next" type="button" aria-label="Próxima foto"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var root=document.documentElement;
+
+  /* Cabeçalho sólido depois do topo */
+  var bar=$('#bar');
+  function onScroll(){bar.classList.toggle('is-solid',window.scrollY>40)}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* Botão flutuante aparece quando o botão do hero sai da tela */
+  var fab=$('#fab'),heroCta=$('#hero-cta');
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(en){
+      var e=en[0];fab.classList.toggle('is-on',!e.isIntersecting&&e.boundingClientRect.top<0);
+    }).observe(heroCta);
+  }else{fab.classList.add('is-on')}
+
+  /* Menu */
+  var burger=$('#burger'),menu=$('#menu'),mclose=$('#menu-close');
+  function openMenu(){
+    menu.hidden=false;
+    requestAnimationFrame(function(){menu.classList.add('is-open')});
+    burger.setAttribute('aria-expanded','true');root.classList.add('lock');
+    setTimeout(function(){var a=$('.menu-nav a',menu);if(a)a.focus()},60);
+  }
+  function closeMenu(refocus){
+    menu.classList.remove('is-open');burger.setAttribute('aria-expanded','false');root.classList.remove('lock');
+    setTimeout(function(){menu.hidden=true},280);
+    if(refocus)burger.focus();
+  }
+  burger.addEventListener('click',openMenu);
+  mclose.addEventListener('click',function(){closeMenu(true)});
+  $$('a',menu).forEach(function(a){a.addEventListener('click',function(){closeMenu(false)})});
+
+  /* Galeria: setas no desktop */
+  var reel=$('#reel');
+  function step(d){reel.scrollBy({left:d*Math.min(reel.clientWidth*.8,720),behavior:'smooth'})}
+  $('#reel-prev').addEventListener('click',function(){step(-1)});
+  $('#reel-next').addEventListener('click',function(){step(1)});
+
+  /* Lightbox */
+  var shots=$$('.shot-btn'),cur=0,lb=$('#lb'),lbImg=$('#lb-img'),lbCap=$('#lb-cap'),lbCount=$('#lb-count'),lastFocus=null;
+  function show(i){
+    cur=(i+shots.length)%shots.length;
+    var b=shots[cur],img=$('img',b);
+    lbImg.src=img.src;lbImg.alt=img.alt;lbCap.textContent=b.getAttribute('data-cap');
+    lbCount.textContent=(cur+1)+' de '+shots.length;
+  }
+  function openLb(i){
+    lastFocus=document.activeElement;show(i);lb.hidden=false;
+    requestAnimationFrame(function(){lb.classList.add('is-open')});
+    root.classList.add('lock');$('#lb-close').focus();
+  }
+  function closeLb(){
+    lb.classList.remove('is-open');root.classList.remove('lock');
+    setTimeout(function(){lb.hidden=true},250);
+    if(lastFocus)lastFocus.focus();
+  }
+  shots.forEach(function(b,i){b.addEventListener('click',function(){openLb(i)})});
+  $('#lb-close').addEventListener('click',closeLb);
+  $('#lb-prev').addEventListener('click',function(){show(cur-1)});
+  $('#lb-next').addEventListener('click',function(){show(cur+1)});
+  lb.addEventListener('click',function(e){if(e.target===lb)closeLb()});
+  var sx=0;
+  lb.addEventListener('touchstart',function(e){sx=e.changedTouches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',function(e){
+    var dx=e.changedTouches[0].clientX-sx;
+    if(Math.abs(dx)>50)show(dx<0?cur+1:cur-1);
+  },{passive:true});
+
+  document.addEventListener('keydown',function(e){
+    if(!lb.hidden){
+      if(e.key==='Escape')closeLb();
+      else if(e.key==='ArrowRight')show(cur+1);
+      else if(e.key==='ArrowLeft')show(cur-1);
+    }else if(!menu.hidden&&e.key==='Escape'){closeMenu(true)}
+  });
+})();
+</script>
+<div class="eleva-demo" id="demo-aviso" role="region" aria-label="Aviso de demonstração">
+  <p class="tx" style="margin:0"><span class="dot" aria-hidden="true"></span><span><b>Site de demonstração</b><span class="long"> criado pela Eleva Web.</span></span></p>
+  <a class="back" href="../index.html">&larr; Voltar à Eleva Web</a>
+</div>
+<div class="eleva-demo-toast" id="demo-toast" role="status" aria-live="polite">Este é um site de demonstração criado pela Eleva Web.</div>
+<script>
+(function(){var bar=document.getElementById('demo-aviso'),t=document.getElementById('demo-toast'),tm;
+document.addEventListener('click',function(e){var a=e.target.closest('[data-demo-contact]');if(!a)return;e.preventDefault();
+t.classList.add('show');bar.classList.add('pulse');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('show');bar.classList.remove('pulse');},4500);});})();
+</script>
+</body>
+</html>

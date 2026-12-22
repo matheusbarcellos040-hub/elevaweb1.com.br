@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ESPCI · Espaço Ciara — Salão de Beleza em Nilópolis, RJ</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="ESPCI · Espaço Ciara — Salão de Beleza em Nilópolis, RJ">
+<meta property="og:description" content="ESPCI, antes Espaço Ciara. Coloração autoral, mechas, cortes de precisão, manicure, pedicure e produtos premium Wella, Kérastase e Sebastian. Nilópolis, RJ.">
+
+<meta name="description" content="ESPCI, antes Espaço Ciara. Coloração autoral, mechas, cortes de precisão, manicure, pedicure e produtos premium Wella, Kérastase e Sebastian. Nilópolis, RJ.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:        #0b0a09;
+    --charcoal:   #18160f;
+    --charcoal-2: #211e17;
+    --cream:      #f4efe4;
+    --cream-dim:  #e9e2d3;
+    --chrome-100: #f1efe9;
+    --chrome-300: #cfcbc2;
+    --chrome-500: #9c9791;
+    --gold:       #c9a769;
+    --gold-soft:  #ddc290;
+    --gold-deep:  #9c7a3f;
+    --line-dark:  rgba(241,239,233,0.14);
+    --line-light: rgba(11,10,9,0.12);
+
+    --display: 'Cormorant Garamond', serif;
+    --sans: 'Jost', sans-serif;
+
+    --container: 1180px;
+    --gap: clamp(1.25rem, 4vw, 2.5rem);
+    --section-pad: clamp(4rem, 10vw, 8rem);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--cream);
+    font-family:var(--sans);
+    font-weight:300;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;margin:0;padding:0;}
+  h1,h2,h3,h4{margin:0;font-family:var(--display);font-weight:500;letter-spacing:0.01em;}
+  p{margin:0;}
+  button{font-family:inherit;cursor:pointer;}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+
+  .wrap{max-width:var(--container);margin:0 auto;padding-left:clamp(1.25rem,5vw,3rem);padding-right:clamp(1.25rem,5vw,3rem);}
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:0.6em;
+    font-family:var(--sans);font-size:0.72rem;font-weight:600;
+    letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--gold);display:inline-block;}
+
+  .section-head{max-width:640px;margin-bottom:clamp(2.25rem,6vw,3.5rem);}
+  .section-head h2{font-size:clamp(2.1rem,5.4vw,3.4rem);line-height:1.08;margin-top:0.6em;}
+  .section-head .lede{margin-top:1rem;font-size:1.02rem;line-height:1.65;color:var(--chrome-300);font-weight:300;max-width:46ch;}
+  .on-light .section-head .lede{color:#4a463c;}
+  .on-light .eyebrow{color:var(--gold-deep);}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:0.6rem;
+    padding:0.95rem 1.9rem;border-radius:999px;font-size:0.86rem;font-weight:600;
+    letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap;
+    transition:transform .35s ease, box-shadow .35s ease, background .35s ease, color .35s ease, border-color .35s ease;
+    border:1px solid transparent;
+  }
+  .btn svg{width:18px;height:18px;flex:none;}
+  .btn-gold{background:linear-gradient(135deg,var(--gold-soft),var(--gold) 60%,var(--gold-deep));color:var(--ink);box-shadow:0 8px 24px -8px rgba(201,167,105,0.55);}
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 14px 30px -8px rgba(201,167,105,0.7);}
+  .btn-ghost{border-color:var(--line-dark);color:var(--cream);background:transparent;}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
+  .on-light .btn-ghost{border-color:var(--line-light);color:var(--ink);}
+  .on-light .btn-ghost:hover{border-color:var(--gold-deep);color:var(--gold-deep);}
+
+  /* ---------- Nav ---------- */
+  .site-nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:1.1rem clamp(1.25rem,5vw,3rem);
+    transition:background .4s ease, backdrop-filter .4s ease, padding .4s ease, border-color .4s ease;
+    border-bottom:1px solid transparent;
+  }
+  .site-nav.solid{
+    background:rgba(11,10,9,0.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom-color:var(--line-dark);padding-top:0.85rem;padding-bottom:0.85rem;
+  }
+  .brand{display:flex;align-items:center;gap:0.65rem;}
+  .brand img{width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 0 6px rgba(0,0,0,0.5));}
+  .brand-word{font-family:var(--display);font-size:1.35rem;letter-spacing:0.05em;color:var(--chrome-100);line-height:1;}
+  .brand-sub{display:block;font-family:var(--sans);font-size:0.55rem;letter-spacing:0.28em;color:var(--gold);margin-top:0.2rem;}
+
+  .nav-links{display:none;align-items:center;gap:2.1rem;}
+  .nav-links a{font-size:0.8rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--chrome-300);transition:color .3s ease;position:relative;}
+  .nav-links a:hover{color:var(--gold);}
+  .nav-cta{display:none;}
+
+  .burger{
+    width:44px;height:44px;border-radius:50%;border:1px solid var(--line-dark);
+    background:transparent;display:flex;align-items:center;justify-content:center;
+    flex-direction:column;gap:5px;z-index:200;position:relative;
+  }
+  .burger span{width:18px;height:1px;background:var(--cream);transition:transform .35s ease, opacity .35s ease;}
+  .burger.open span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+  .burger.open span:nth-child(2){opacity:0;}
+  .burger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+
+  .mobile-menu{
+    position:fixed;inset:0;background:var(--ink);z-index:150;
+    display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+    padding:2rem clamp(1.5rem,8vw,4rem);
+    opacity:0;visibility:hidden;transform:translateY(-8px);
+    transition:opacity .4s ease, visibility .4s ease, transform .4s ease;
+  }
+  .mobile-menu.open{opacity:1;visibility:visible;transform:translateY(0);}
+  .mobile-menu a{
+    font-family:var(--display);font-size:clamp(1.8rem,8vw,2.6rem);color:var(--chrome-100);
+    padding:0.5rem 0;border-bottom:1px solid var(--line-dark);width:100%;
+  }
+  .mobile-menu .mm-cta{margin-top:2rem;}
+  .mobile-menu .mm-foot{margin-top:auto;padding-top:2rem;color:var(--chrome-500);font-size:0.8rem;letter-spacing:0.04em;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;min-height:100svh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;
+    padding:8rem 1.5rem 5rem;overflow:hidden;
+    background:
+      radial-gradient(120% 70% at 50% -10%, rgba(201,167,105,0.14), transparent 60%),
+      radial-gradient(90% 60% at 50% 110%, rgba(201,167,105,0.08), transparent 60%),
+      var(--ink);
+  }
+  .hero-mark{width:min(46vw,190px);margin:0 auto 1.6rem;opacity:0;animation:markIn 1.4s cubic-bezier(.2,.8,.2,1) .2s forwards;}
+  .hero-mark img{width:100%;}
+  .hero .eyebrow{opacity:0;animation:riseIn .9s ease .55s forwards;}
+  .hero h1{
+    font-size:clamp(2.5rem,9vw,5.2rem);line-height:1.05;margin-top:1rem;color:var(--chrome-100);
+    opacity:0;animation:riseIn .9s ease .75s forwards;
+  }
+  .hero h1 em{font-style:italic;color:var(--gold);font-weight:500;}
+  .hero .sub{
+    max-width:44ch;margin:1.5rem auto 0;color:var(--chrome-300);font-size:1.02rem;line-height:1.7;
+    opacity:0;animation:riseIn .9s ease .95s forwards;
+  }
+  .hero .cta-row{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-top:2.4rem;opacity:0;animation:riseIn .9s ease 1.15s forwards;}
+  .scroll-cue{
+    position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:0.5rem;
+    color:var(--chrome-500);font-size:0.65rem;letter-spacing:0.3em;text-transform:uppercase;
+    opacity:0;animation:riseIn .9s ease 1.4s forwards;
+  }
+  .scroll-cue .line{width:1px;height:34px;background:linear-gradient(var(--gold),transparent);animation:scrollLine 2.2s ease-in-out infinite;}
+
+  @keyframes markIn{from{opacity:0;transform:scale(.85) translateY(10px);}to{opacity:1;transform:scale(1) translateY(0);}}
+  @keyframes riseIn{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}50.01%{transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
+
+  /* ---------- Signature divider (butterfly line-art) ---------- */
+  .divider{display:flex;justify-content:center;padding:clamp(2.5rem,7vw,4.5rem) 0;}
+  .divider svg{width:40px;height:auto;opacity:0.55;}
+  .divider svg path{stroke:var(--gold);}
+  .on-light .divider svg path{stroke:var(--gold-deep);}
+
+  /* ---------- Generic sections ---------- */
+  section{padding:var(--section-pad) 0;position:relative;}
+  .on-light{background:var(--cream);color:var(--ink);}
+  .on-dark{background:var(--ink);color:var(--cream);}
+  .on-charcoal{background:var(--charcoal);color:var(--cream);}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  .reveal-stagger > *{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1);}
+  .reveal-stagger.in > *{opacity:1;transform:translateY(0);}
+  .reveal-stagger.in > *:nth-child(1){transition-delay:.03s;}
+  .reveal-stagger.in > *:nth-child(2){transition-delay:.11s;}
+  .reveal-stagger.in > *:nth-child(3){transition-delay:.19s;}
+  .reveal-stagger.in > *:nth-child(4){transition-delay:.27s;}
+  .reveal-stagger.in > *:nth-child(5){transition-delay:.35s;}
+  .reveal-stagger.in > *:nth-child(6){transition-delay:.43s;}
+
+  /* ---------- About ---------- */
+  .about-grid{display:grid;grid-template-columns:1fr;gap:2.5rem;align-items:center;}
+  .about-img{position:relative;border-radius:2px;overflow:hidden;aspect-ratio:4/5;}
+  .about-img img{width:100%;height:100%;object-fit:cover;}
+  .about-img::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px var(--line-light);}
+  .about-copy p{font-size:1.04rem;line-height:1.8;color:#3f3b32;}
+  .about-copy p + p{margin-top:1.1rem;}
+  .about-badges{display:flex;flex-wrap:wrap;gap:0.6rem 1rem;margin-top:1.8rem;}
+  .badge{
+    font-size:0.68rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold-deep);
+    border:1px solid rgba(156,122,63,0.35);padding:0.5rem 0.9rem;border-radius:999px;
+  }
+
+  /* ---------- Services ---------- */
+  .services-list{border-top:1px solid var(--line-dark);}
+  .service-row{
+    display:grid;grid-template-columns:auto 1fr;gap:1.1rem;align-items:flex-start;
+    padding:1.6rem 0;border-bottom:1px solid var(--line-dark);
+  }
+  .service-row .icon{width:26px;height:26px;color:var(--gold);flex:none;margin-top:0.2rem;}
+  .service-row .icon svg{width:100%;height:100%;}
+  .service-row h3{font-size:1.35rem;color:var(--chrome-100);font-weight:500;}
+  .service-row p{margin-top:0.35rem;color:var(--chrome-500);font-size:0.93rem;line-height:1.6;max-width:46ch;}
+  .services-cta{margin-top:2.6rem;display:flex;}
+
+  /* ---------- Gallery ---------- */
+  .gallery-scroll{
+    display:flex;gap:1.1rem;overflow-x:auto;padding:0.3rem clamp(1.25rem,5vw,3rem) 1.6rem;
+    margin:0 calc(-1 * clamp(1.25rem,5vw,3rem));
+    scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;scrollbar-color:var(--gold-deep) transparent;
+  }
+  .gallery-scroll::-webkit-scrollbar{height:5px;}
+  .gallery-scroll::-webkit-scrollbar-thumb{background:var(--gold-deep);border-radius:8px;}
+  .gcard{
+    position:relative;flex:0 0 auto;width:min(72vw,300px);aspect-ratio:3/4;
+    border-radius:3px;overflow:hidden;scroll-snap-align:start;
+  }
+  .gcard img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease;}
+  .gcard:hover img{transform:scale(1.06);}
+  .gcard .tag{
+    position:absolute;left:0.9rem;bottom:0.9rem;right:0.9rem;
+    font-family:var(--display);font-style:italic;font-size:1.15rem;color:var(--chrome-100);
+    text-shadow:0 2px 14px rgba(0,0,0,0.75);
+  }
+  .gcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,0.65) 100%);}
+
+  /* ---------- Ambiente ---------- */
+  .amb-grid{display:grid;grid-template-columns:1fr;gap:1.1rem;}
+  .amb-grid img{width:100%;height:100%;object-fit:cover;border-radius:2px;}
+  .amb-tall{aspect-ratio:4/5;}
+  .amb-copy{margin-top:2.2rem;}
+  .on-dark .amb-copy p, .on-charcoal .amb-copy p{color:var(--chrome-300);font-size:1.02rem;line-height:1.75;max-width:56ch;}
+
+  /* ---------- Marcas ---------- */
+  .brands-frame{position:relative;border-radius:3px;overflow:hidden;}
+  .brands-frame img{width:100%;height:100%;object-fit:cover;filter:brightness(0.42) saturate(0.85);}
+  .brands-frame .overlay{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:2.5rem;gap:1.6rem;
+  }
+  .brand-marks{display:flex;flex-direction:column;gap:0.85rem;}
+  .brand-marks span{
+    font-family:var(--display);font-size:clamp(1.7rem,5vw,2.6rem);letter-spacing:0.05em;color:var(--chrome-100);
+  }
+  .brand-marks span b{color:var(--gold);font-weight:500;font-style:italic;}
+
+  /* ---------- Localização ---------- */
+  .loc-grid{display:grid;grid-template-columns:1fr;gap:1.8rem;}
+  .loc-card{background:var(--charcoal-2);border:1px solid var(--line-dark);border-radius:3px;padding:2rem;}
+  .loc-row{display:flex;gap:1rem;align-items:flex-start;padding:1rem 0;border-top:1px solid var(--line-dark);}
+  .loc-row:first-child{border-top:none;padding-top:0;}
+  .loc-row .icon{width:20px;height:20px;color:var(--gold);flex:none;margin-top:0.15rem;}
+  .loc-row .icon svg{width:100%;height:100%;}
+  .loc-row h4{font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--chrome-500);font-family:var(--sans);font-weight:600;}
+  .loc-row p, .loc-row a{margin-top:0.3rem;font-size:1rem;color:var(--chrome-100);line-height:1.5;}
+  .loc-row a:hover{color:var(--gold);}
+  .map-frame{position:relative;width:100%;aspect-ratio:4/3;min-height:280px;border-radius:3px;overflow:hidden;border:1px solid var(--line-dark);filter:grayscale(0.4) invert(0.92) contrast(0.9);}
+  .map-frame iframe{width:100%;height:100%;border:0;}
+  .loc-cta{margin-top:1.8rem;display:flex;flex-wrap:wrap;gap:0.9rem;}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--ink);border-top:1px solid var(--line-dark);padding:3.5rem 0 2rem;}
+  .foot-top{display:flex;flex-direction:column;gap:2.2rem;align-items:flex-start;}
+  .foot-brand{display:flex;align-items:center;gap:0.7rem;}
+  .foot-brand img{width:36px;height:36px;}
+  .foot-tag{font-family:var(--display);font-style:italic;color:var(--chrome-300);font-size:1.05rem;margin-top:0.9rem;}
+  .foot-cols{display:grid;grid-template-columns:1fr;gap:1.8rem;width:100%;}
+  .foot-col h5{font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.9rem;}
+  .foot-col a, .foot-col p{display:block;color:var(--chrome-300);font-size:0.92rem;line-height:1.9;}
+  .foot-col a:hover{color:var(--gold);}
+  .foot-bottom{margin-top:2.6rem;padding-top:1.6rem;border-top:1px solid var(--line-dark);display:flex;flex-direction:column;gap:0.6rem;color:var(--chrome-500);font-size:0.78rem;}
+
+  /* ---------- Floating WhatsApp ---------- */
+  .wa-float{
+    position:fixed;right:1.2rem;bottom:1.2rem;z-index:120;
+    width:58px;height:58px;border-radius:50%;
+    background:linear-gradient(135deg,var(--gold-soft),var(--gold) 65%,var(--gold-deep));
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 26px -6px rgba(201,167,105,0.6);
+    animation:pulse 2.8s ease-in-out infinite;
+  }
+  .wa-float svg{width:27px;height:27px;color:var(--ink);}
+  @keyframes pulse{0%,100%{box-shadow:0 10px 26px -6px rgba(201,167,105,0.6);}50%{box-shadow:0 10px 30px -4px rgba(201,167,105,0.9), 0 0 0 8px rgba(201,167,105,0.12);}}
+
+  /* ---------- Breakpoints ---------- */
+  @media (min-width:760px){
+    .nav-links{display:flex;}
+    .nav-cta{display:inline-flex;}
+    .burger{display:none;}
+    .about-grid{grid-template-columns:1fr 1fr;gap:4rem;}
+    .amb-grid{grid-template-columns:1.1fr 0.9fr;}
+    .loc-grid{grid-template-columns:1fr 1fr;align-items:stretch;}
+    .map-frame{aspect-ratio:auto;height:100%;min-height:340px;}
+    .services-list{display:grid;grid-template-columns:1fr 1fr;column-gap:3.5rem;}
+    .service-row{border-bottom:1px solid var(--line-dark);padding-right:1rem;}
+    .foot-top{flex-direction:row;justify-content:space-between;align-items:flex-start;}
+    .foot-cols{grid-template-columns:repeat(3,auto);gap:3.5rem;width:auto;}
+  }
+  @media (min-width:1000px){
+    .service-row{grid-template-columns:36px 1fr;}
+    .service-row h3{font-size:1.5rem;}
+    .amb-grid{grid-template-columns:1.3fr 0.7fr;}
+  }
+  @media (min-width:760px) and (max-width:999px){
+    .mobile-menu{display:none;}
+  }
+html{overflow-x:clip}
+.map-frame{filter:none !important}</style>
+<style id="eleva-demo-css">
+:root{--demo-h:56px}
+body{padding-bottom:var(--demo-h)}
+.eleva-demo{position:fixed;left:0;right:0;bottom:0;z-index:9000;min-height:var(--demo-h);padding:.55rem max(14px,env(safe-area-inset-right)) calc(.55rem + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:.8rem;background:#0b1324;border-top:1px solid rgba(255,255,255,.14);color:#b7c1d9;font:500 13px/1.35 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .25s ease}
+.eleva-demo.pulse{background:#16305c}
+.eleva-demo .tx{display:flex;align-items:center;gap:.55rem;min-width:0}
+.eleva-demo .tx b{color:#fff;font-weight:600}
+.eleva-demo .dot{width:8px;height:8px;border-radius:50%;background:#6fd8ff;flex:none}
+.eleva-demo .short{display:none}
+.eleva-demo a.back{flex:none;display:inline-flex;align-items:center;gap:.4rem;min-height:40px;padding:.5rem 1rem;border-radius:100px;background:linear-gradient(135deg,#2e7cf6,#6fd8ff);color:#04121f;font-weight:600;text-decoration:none;font-size:13px}
+.eleva-demo a.back:hover{filter:none;transform:translateY(-1px)}
+.eleva-demo a.back:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.eleva-demo-toast{position:fixed;left:50%;bottom:calc(var(--demo-h) + 14px + env(safe-area-inset-bottom));transform:translate(-50%,8px);z-index:9001;width:min(92vw,440px);padding:.85rem 1rem;border-radius:12px;background:#111d36;border:1px solid rgba(111,216,255,.4);color:#fff;font:500 14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;text-align:center}
+.eleva-demo-toast.show{opacity:1;transform:translate(-50%,0)}
+.wa-float,.fab,.floating-whatsapp,.whatsapp-float{bottom:calc(var(--demo-h) + 18px + env(safe-area-inset-bottom)) !important}
+@media (max-width:560px){:root{--demo-h:60px}.eleva-demo .long{display:none}.eleva-demo .short{display:inline}.eleva-demo{font-size:12.5px}}
+@media (prefers-reduced-motion:reduce){.eleva-demo,.eleva-demo-toast{transition:none}}
+.map-placeholder{color:#d9d4c8 !important;width:100%;height:100%;min-height:300px;display:flex;align-items:center;justify-content:center;text-align:center;padding:1.5rem;border:1px dashed rgba(128,128,128,.55);border-radius:inherit;background:rgba(128,128,128,.10);color:inherit;font:500 15px/1.5 Inter,system-ui,sans-serif;opacity:.9}.map-placeholder small{display:block;margin-top:.3rem;font-size:13px;opacity:.8}
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<nav class="site-nav" id="siteNav">
+  <a href="#topo" class="brand" aria-label="ESPCI — início">
+    <img src="img/espci-39630110.webp" alt="Logotipo ESPCI">
+    <span>
+      <span class="brand-word">ESPCI</span>
+      <span class="brand-sub">ESPAÇO CIARA</span>
+    </span>
+  </a>
+  <div class="nav-links">
+    <a href="#casa">A Casa</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#transformacoes">Transformações</a>
+    <a href="#ambiente">Ambiente</a>
+    <a href="#marcas">Marcas</a>
+    <a href="#local">Localização</a>
+  </div>
+  <a class="btn btn-gold nav-cta" href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração">Agendar</a>
+  <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#casa" class="mm-link">A Casa</a>
+  <a href="#servicos" class="mm-link">Serviços</a>
+  <a href="#transformacoes" class="mm-link">Transformações</a>
+  <a href="#ambiente" class="mm-link">Ambiente</a>
+  <a href="#marcas" class="mm-link">Marcas</a>
+  <a href="#local" class="mm-link">Localização</a>
+  <a class="btn btn-gold mm-cta" href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração">Agendar no WhatsApp</a>
+  <div class="mm-foot">Centro · Nilópolis, RJ</div>
+</div>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="topo">
+  <div class="hero-mark"><img src="img/espci-39630110.webp" alt="ESPCI"></div>
+  <span class="eyebrow">Salão de Beleza · Nilópolis, RJ</span>
+  <h1>Uma metamorfose,<br><em>fio a fio.</em></h1>
+  <p class="sub">Coloração autoral, mechas iluminadas, cortes de precisão e tratamentos capilares de alta performance, no coração de Nilópolis desde 2010.</p>
+  <div class="cta-row">
+    <a class="btn btn-gold" href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.3-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.4-.5c.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1 0 1.2.9 2.4 1 2.6.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.6-.6 1.8-1.3.2-.6.2-1.1.2-1.3 0-.1-.2-.2-.4-.3z"/><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.5-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+      Agendar no WhatsApp
+    </a>
+    <a class="btn btn-ghost" href="#transformacoes">Ver transformações</a>
+  </div>
+  <div class="scroll-cue"><span>Explore</span><span class="line"></span></div>
+</header>
+
+<!-- ================= A CASA ================= -->
+<section class="on-light" id="casa">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-img reveal">
+        <img src="img/espci-855db793.webp" alt="Interior do salão ESPCI, com poltronas e espelhos emoldurados em dourado" loading="lazy" decoding="async">
+      </div>
+      <div class="about-copy reveal">
+        <span class="eyebrow">Desde 2010</span>
+        <h2 style="font-size:clamp(2rem,5vw,2.9rem);margin-top:0.6em;color:var(--ink);">Do Espaço Ciara ao ESPCI</h2>
+        <p style="margin-top:1.4rem;">Nascemos como Espaço Ciara e, ao longo de mais de uma década, nos tornamos referência em recuperação capilar, mechas iluminadas e cortes de precisão no Centro de Nilópolis.</p>
+        <p>Hoje, como ESPCI, mantemos a mesma essência artesanal com um olhar renovado — mais contemporâneo, mais exclusivo, mais nosso. Cada atendimento é conduzido com técnica, tempo e atenção aos detalhes que uma verdadeira transformação exige.</p>
+        <div class="about-badges">
+          <span class="badge">+15 anos de experiência</span>
+          <span class="badge">Produtos Wella · Kérastase · Sebastian</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="on-light divider">
+  <svg viewBox="0 0 60 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M2 4 L24 6 L30 22 L36 6 L58 4 L46 22 L38 22 L30 30 L22 22 L14 22 Z" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  </svg>
+</div>
+
+<!-- ================= SERVIÇOS ================= -->
+<section class="on-dark" id="servicos">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">O que fazemos</span>
+      <h2>Serviços</h2>
+      <p class="lede">Um repertório completo para cabelo, mãos e pés — pensado para quem busca resultado impecável e experiência à altura.</p>
+    </div>
+
+    <div class="services-list reveal-stagger">
+      <div class="service-row">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8.5 19 19M19 5 8.5 15.5"/></svg></span>
+        <div><h3>Corte de Cabelo</h3><p>Cortes de precisão, desenhados a partir do seu rosto, textura e estilo de vida.</p></div>
+      </div>
+      <div class="service-row">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 20c3-1 4-4 4-7 0-4-2-6-2-9 3 0 6 2 7 5 2-2 3-5 2-8 4 2 6 6 5 11-1 4-4 7-8 8-3 1-6 1-8 0z"/></svg></span>
+        <div><h3>Coloração &amp; Mechas</h3><p>Iluminados, balayage e mechas com técnica autoral — do natural ao mais ousado.</p></div>
+      </div>
+      <div class="service-row">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 13V6a2 2 0 1 1 4 0v6M12 12V4a2 2 0 1 1 4 0v8M16 12.5V6a2 2 0 1 1 4 0v9c0 4-3 7-7 7h-1c-3 0-5-1-6-3l-3-5c-.6-1 0-2 1-2 .6 0 1 .3 1.3.8L7 15"/></svg></span>
+        <div><h3>Manicure</h3><p>Cuidado impecável para as mãos, do clássico ao contemporâneo.</p></div>
+      </div>
+      <div class="service-row">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 4c-3 3-6 7-6 11a6 6 0 0 0 12 0c0-4-3-8-6-11z"/></svg></span>
+        <div><h3>Pedicure</h3><p>Tratamento completo para os pés, com atenção a cada detalhe.</p></div>
+      </div>
+      <div class="service-row">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 18c2-6 4-10 8-10s6 4 8 10M2 18h20"/></svg></span>
+        <div><h3>Escova &amp; Finalização</h3><p>Penteados para o dia a dia e para grandes ocasiões.</p></div>
+      </div>
+      <div class="service-row">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 8h12l-1 12H7L6 8zM9 8V6a3 3 0 0 1 6 0v2"/></svg></span>
+        <div><h3>Produtos Premium</h3><p>Curadoria Wella, Kérastase e Sebastian para continuar o cuidado em casa.</p></div>
+      </div>
+    </div>
+
+    <div class="services-cta reveal">
+      <a class="btn btn-gold" href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração">Agendar meu horário</a>
+    </div>
+  </div>
+</section>
+
+<div class="on-dark divider">
+  <svg viewBox="0 0 60 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M2 4 L24 6 L30 22 L36 6 L58 4 L46 22 L38 22 L30 30 L22 22 L14 22 Z" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  </svg>
+</div>
+
+<!-- ================= TRANSFORMAÇÕES ================= -->
+<section class="on-dark" id="transformacoes">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Portfólio</span>
+      <h2>Transformações</h2>
+      <p class="lede">Cada cliente, uma nova versão de si. Um recorte do que fazemos todos os dias no ESPCI.</p>
+    </div>
+  </div>
+  <div class="gallery-scroll reveal">
+    <div class="gcard"><img src="img/espci-19e1728d.webp" alt="Cliente ESPCI com cabelo castanho, cachos volumosos" loading="lazy" decoding="async"><span class="tag">Cachos &amp; Volume</span></div>
+    <div class="gcard"><img src="img/espci-74b92331.webp" alt="Detalhe de mechas iluminadas em cabelo castanho" loading="lazy" decoding="async"><span class="tag">Iluminado Contemporâneo</span></div>
+    <div class="gcard"><img src="img/espci-060d445a.webp" alt="Cabelo loiro com mechas em jaqueta jeans" loading="lazy" decoding="async"><span class="tag">Loiro Gelo</span></div>
+    <div class="gcard"><img src="img/espci-df53ec8b.webp" alt="Mecha loira em detalhe, capa preta" loading="lazy" decoding="async"><span class="tag">Balayage Dourado</span></div>
+    <div class="gcard"><img src="img/espci-d76dfc2b.webp" alt="Cabelo com ombré caramelo, vista de costas" loading="lazy" decoding="async"><span class="tag">Ombré Caramelo</span></div>
+    <div class="gcard"><img src="img/espci-e37dccaa.webp" alt="Corte bob em tom vermelho acobreado, vista de costas" loading="lazy" decoding="async"><span class="tag">Vermelho Autoral</span></div>
+    <div class="gcard"><img src="img/espci-c18ed7fb.webp" alt="Cabelo loiro platinado longo e ondulado" loading="lazy" decoding="async"><span class="tag">Loiro Platinado</span></div>
+    <div class="gcard"><img src="img/espci-19ed5ab9.webp" alt="Mechas iluminadas em cabelo longo" loading="lazy" decoding="async"><span class="tag">Mechas Iluminadas</span></div>
+    <div class="gcard"><img src="img/espci-cf2344d4.webp" alt="Cabelo ruivo cobre, ondulado" loading="lazy" decoding="async"><span class="tag">Ruivo Cobre</span></div>
+  </div>
+</section>
+
+<!-- ================= AMBIENTE ================= -->
+<section class="on-charcoal" id="ambiente">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">O Espaço</span>
+      <h2>Ambiente</h2>
+    </div>
+    <div class="amb-grid reveal">
+      <div class="amb-tall"><img src="img/espci-855db793.webp" alt="Salão com poltronas de couro preto e espelhos emoldurados em dourado" loading="lazy" decoding="async"></div>
+      <div><img src="img/espci-7369c4ab.webp" alt="Estação de lavagem com bancada de produtos profissionais" style="height:100%;" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="amb-copy reveal">
+      <p>Um espaço planejado para o seu conforto do início ao fim — poltronas reclináveis, estação de lavagem completa e uma curadoria de produtos à vista, para uma experiência tão cuidada quanto o resultado final.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MARCAS ================= -->
+<section class="on-dark" id="marcas">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Curadoria</span>
+      <h2>Marcas que Trabalhamos</h2>
+      <p class="lede">Selecionamos as linhas mais renomadas do mercado para elevar cada procedimento — e para você continuar o cuidado em casa.</p>
+    </div>
+    <div class="brands-frame reveal" style="aspect-ratio:16/10;">
+      <img src="img/espci-b92dae59.webp" alt="Prateleira com produtos profissionais Kérastase e Wella">
+      <div class="overlay">
+        <div class="brand-marks">
+          <span><b>Wella</b> Professionals</span>
+          <span><b>Kérastase</b></span>
+          <span><b>Sebastian</b> Professional</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="on-dark divider">
+  <svg viewBox="0 0 60 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M2 4 L24 6 L30 22 L36 6 L58 4 L46 22 L38 22 L30 30 L22 22 L14 22 Z" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  </svg>
+</div>
+
+<!-- ================= LOCALIZAÇÃO ================= -->
+<section class="on-dark" id="local">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Visite-nos</span>
+      <h2>Localização</h2>
+    </div>
+    <div class="loc-grid reveal">
+      <div class="loc-card">
+        <div class="loc-row">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
+          <div><h4>Endereço</h4><p>Centro<br>Nilópolis, RJ</p></div>
+        </div>
+        <div class="loc-row">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.3-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.4-.5c.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1 0 1.2.9 2.4 1 2.6.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.6-.6 1.8-1.3.2-.6.2-1.1.2-1.3 0-.1-.2-.2-.4-.3z"/><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z"/></svg></span>
+          <div><h4>WhatsApp</h4><a href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração">(21) 90000-0000</a></div>
+        </div>
+        <div class="loc-row">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></span>
+          <div><h4>Instagram</h4><a href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração">@seunegocio</a></div>
+        </div>
+        <div class="loc-cta">
+          <a class="btn btn-gold" href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração">Agendar no WhatsApp</a>
+          <a class="btn btn-ghost" href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração">Como chegar</a>
+        </div>
+      </div>
+      <div class="map-frame">
+        <div class="map-placeholder" role="img" aria-label="Mapa ilustrativo"><span>Mapa ilustrativo<small>Centro, Nilópolis, RJ</small></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="foot-brand">
+          <img src="img/espci-39630110.webp" alt="ESPCI">
+          <span class="brand-word" style="font-size:1.5rem;">ESPCI</span>
+        </div>
+        <p class="foot-tag">Uma metamorfose, fio a fio.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h5>Navegue</h5>
+          <a href="#casa">A Casa</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#transformacoes">Transformações</a>
+          <a href="#marcas">Marcas</a>
+        </div>
+        <div class="foot-col">
+          <h5>Contato</h5>
+          <a href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração">WhatsApp</a>
+          <a href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração">(21) 90000-0000</a>
+          <a href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração">Instagram</a>
+        </div>
+        <div class="foot-col">
+          <h5>Endereço</h5>
+          <p>Centro, Nilópolis - RJ</p>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 ESPCI · Espaço Ciara. Todos os direitos reservados.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="#demo-aviso" data-demo-contact aria-disabled="true" title="Site de demonstração" aria-label="Agendar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.3-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.4-.5c.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1 0 1.2.9 2.4 1 2.6.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.6-.6 1.8-1.3.2-.6.2-1.1.2-1.3 0-.1-.2-.2-.4-.3z"/><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.5-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+</a>
+
+<script>
+  // Nav solid on scroll
+  const nav = document.getElementById('siteNav');
+  const onScroll = () => { nav.classList.toggle('solid', window.scrollY > 40); };
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Mobile menu
+  const burger = document.getElementById('burger');
+  const menu = document.getElementById('mobileMenu');
+  function closeMenu(){
+    menu.classList.remove('open');
+    burger.classList.remove('open');
+    burger.setAttribute('aria-expanded','false');
+    document.body.style.overflow = '';
+  }
+  burger.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.15, rootMargin:'0px 0px -60px 0px'});
+  document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => io.observe(el));
+</script>
+<div class="eleva-demo" id="demo-aviso" role="region" aria-label="Aviso de demonstração">
+  <p class="tx" style="margin:0"><span class="dot" aria-hidden="true"></span><span><b>Site de demonstração</b><span class="long"> criado pela Eleva Web.</span></span></p>
+  <a class="back" href="../index.html">&larr; Voltar à Eleva Web</a>
+</div>
+<div class="eleva-demo-toast" id="demo-toast" role="status" aria-live="polite">Este é um site de demonstração criado pela Eleva Web.</div>
+<script>
+(function(){var bar=document.getElementById('demo-aviso'),t=document.getElementById('demo-toast'),tm;
+document.addEventListener('click',function(e){var a=e.target.closest('[data-demo-contact]');if(!a)return;e.preventDefault();
+t.classList.add('show');bar.classList.add('pulse');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('show');bar.classList.remove('pulse');},4500);});})();
+</script>
+</body>
+</html>
